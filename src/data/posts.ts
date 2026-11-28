@@ -31,6 +31,115 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "chicago-l-train-lines",
+    category: "guides",
+    title: "Chicago L train lines and where they go",
+    subtitle:
+      "The Chicago L is the CTA train system, with eight color lines and 146 stations. See where each line goes, how the Loop works, hours, fares and how to ride.",
+    description:
+      "The Chicago L is the CTA train system, with eight color lines and 146 stations. See where each line goes, how the Loop works, hours, fares and how to ride.",
+    imageAlt:
+      "A Brown Line L train to Kimball on the Loop elevated tracks, with downtown buildings on both sides",
+    date: "2026-11-28",
+    displayDate: "November 28, 2026",
+    updated: "2026-11-28",
+    displayUpdated: "November 28, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "the-l", label: "The L" },
+      { id: "lines", label: "Eight lines" },
+      { id: "loop", label: "The Loop" },
+      { id: "subway", label: "Subway" },
+      { id: "destinations", label: "Destinations" },
+      { id: "hours", label: "Hours" },
+      { id: "fares", label: "Fares" },
+      { id: "riding", label: "Riding" },
+      { id: "most-ridden", label: "Most logged" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "What is the L train in Chicago?",
+        answer:
+          "The L is Chicago's train system, run by the Chicago Transit Authority. The name is short for elevated. It has eight lines named for colors and 146 stations in Chicago and nearby suburbs, on elevated tracks, in subways and at ground level.",
+      },
+      {
+        question: "What are the Chicago L train lines?",
+        answer:
+          "There are eight, the Red, Blue, Brown, Green, Orange, Pink, Purple and Yellow Lines. The Red and Blue Lines run 24 hours a day and go through downtown in subways. The Brown, Green, Orange and Pink Lines use the elevated Loop downtown, and so does the Purple Line in weekday rush periods. The Yellow Line runs between Skokie and Howard.",
+      },
+      {
+        question: "Does Chicago have a subway?",
+        answer:
+          "Yes. The CTA counts 11.4 miles of subway. Downtown, the Red Line runs under State Street and the Blue Line under Dearborn Street. The rest of the L runs on elevated tracks, on embankments or at ground level.",
+      },
+      {
+        question: "How much does the L train cost in Chicago?",
+        answer:
+          "$2.50 for one ride when you tap a Ventra card, a contactless bank card or your phone. Getting on at O'Hare costs $5. Up to two more rides within two hours are free. A 1-Day pass costs $5 and a 30-Day pass costs $75.",
+      },
+      {
+        question: "What is the Loop in Chicago?",
+        answer:
+          "The Loop is a rectangle of elevated track in downtown Chicago, about 2 miles around, that five L lines share. It opened on October 12, 1897 and has eight stations. One of them, State/Lake, is closed for rebuilding into 2029. Downtown Chicago goes by the same name.",
+      },
+    ],
+  },
+  {
+    slug: "chicago-cta-bus-guide",
+    category: "guides",
+    title: "Chicago CTA bus routes, fares and how to ride",
+    subtitle:
+      "The CTA runs 127 bus routes in Chicago and nearby suburbs, and a ride costs $2.25. How route numbers work, how to pay, Bus Tracker, Owl buses and bikes.", description:
+      "The CTA runs 127 bus routes in Chicago and nearby suburbs, and a ride costs $2.25. How route numbers work, how to pay, Bus Tracker, Owl buses and bikes.",
+    imageAlt:
+      "A CTA bus passing under the Chicago Theatre marquee on State Street on a sunny day",
+    date: "2026-11-28",
+    displayDate: "November 28, 2026",
+    updated: "2026-11-28",
+    displayUpdated: "November 28, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "system", label: "The system" },
+      { id: "route-numbers", label: "Route numbers" },
+      { id: "riding", label: "Riding" },
+      { id: "fares", label: "Fares" },
+      { id: "tracker", label: "Bus Tracker" },
+      { id: "frequent", label: "Frequent routes" },
+      { id: "owl", label: "Owl buses" },
+      { id: "bikes", label: "Bikes" },
+      { id: "busiest", label: "Busiest routes" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "How much is the CTA bus fare?",
+        answer:
+          "$2.25 when you tap a Ventra card, a contactless bank card or your phone. Paying cash on the bus costs $2.50. With a card, up to two more rides within two hours are free.",
+      },
+      {
+        question: "Can you pay cash on a CTA bus?",
+        answer:
+          "Yes. The cash fare is $2.50 and you need exact change, because the farebox gives none back. It takes $1 bills and most coins. A cash fare doesn't come with a transfer.",
+      },
+      {
+        question: "What does the X on a CTA bus route mean?",
+        answer:
+          "An X marks an express route. The X9 and X49 make fewer stops than the regular 9 and 49, and the X4, X9 and X49 all run only in weekday rush periods. Nineteen other routes have Express in their name without the X.",
+      },
+      {
+        question: "How do I know when the next CTA bus is coming?",
+        answer:
+          "Open the Arrivals tab in the Transit Stats app, which shows live arrival times for CTA bus stops. You can also use the CTA's Bus Tracker at ctabustracker.com, or text the word ctabus and your stop number to 41411. The stop number is printed at the bottom of the bus stop sign.",
+      },
+      {
+        question: "Can you bring a bike on a CTA bus?",
+        answer:
+          "Yes. Every CTA bus has a bike rack on the front. Tell the driver before you load your bike. Folding bikes can come inside the bus. Divvy bikes aren't allowed on the CTA.",
+      },
+    ],
+  },
+  {
     slug: "ride-every-cta-l-station",
     category: "guides",
     title: "How to ride every CTA L station in one day",

@@ -22,8 +22,12 @@ import BestCtaApps from "@/data/articles/best-cta-apps";
 import LongestCtaBusRoutesTrainLines from "@/data/articles/longest-cta-bus-routes-train-lines";
 import WhichCtaLinesRun24Hours from "@/data/articles/which-cta-lines-run-24-hours";
 import RideEveryCtaLStation from "@/data/articles/ride-every-cta-l-station";
+import ChicagoCtaBusGuide from "@/data/articles/chicago-cta-bus-guide";
+import ChicagoLTrainLines from "@/data/articles/chicago-l-train-lines";
 
 const articleContent: Record<string, ReactNode> = {
+  "chicago-l-train-lines": <ChicagoLTrainLines />,
+  "chicago-cta-bus-guide": <ChicagoCtaBusGuide />,
   "ride-every-cta-l-station": <RideEveryCtaLStation />,
   "which-cta-lines-run-24-hours": <WhichCtaLinesRun24Hours />,
   "longest-cta-bus-routes-train-lines": <LongestCtaBusRoutesTrainLines />,

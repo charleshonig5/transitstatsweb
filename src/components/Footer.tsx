@@ -83,11 +83,11 @@ export default function Footer() {
               <h3 className="text-xs font-medium uppercase tracking-widest text-white/40">
                 Articles
               </h3>
+              <Link href="/chicago-l-train-lines" className={linkClass}>Chicago L Train Lines</Link>
+              <Link href="/chicago-cta-bus-guide" className={linkClass}>CTA Bus Guide</Link>
               <Link href="/ride-every-cta-l-station" className={linkClass}>Ride Every L Station</Link>
               <Link href="/which-cta-lines-run-24-hours" className={linkClass}>CTA 24 Hour Lines</Link>
               <Link href="/longest-cta-bus-routes-train-lines" className={linkClass}>Longest CTA Routes</Link>
-              <Link href="/best-cta-apps" className={linkClass}>Best CTA Apps</Link>
-              <Link href="/cta-ventra-ride-history" className={linkClass}>Ride History</Link>
               {/* The article "Back" link, mirrored: arrow after the label, motion forward */}
               <Link
                 href="/resources"

@@ -68,7 +68,9 @@ export default function ArticleContent() {
         <Link href="/ride-every-cta-l-station">
           riding every CTA L station
         </Link>{" "}
-        has a route through all eight lines.
+        has a route through all eight lines, and our guide to{" "}
+        <Link href="/chicago-l-train-lines">the Chicago L train</Link> has
+        where each line goes.
       </p>
       <p>
         The other six lines shut down for part of the night. Hours of service
@@ -242,7 +244,9 @@ export default function ArticleContent() {
       </p>
       <p>
         For when an Owl bus reaches your stop, check the route&rsquo;s schedule
-        or the CTA&rsquo;s trip planner.
+        or the CTA&rsquo;s trip planner. Fares, route numbers and Bus Tracker
+        are in our <Link href="/chicago-cta-bus-guide">guide to CTA buses</Link>
+        .
       </p>
 
       <h2 id="airports">Getting to O&rsquo;Hare and Midway overnight</h2>
