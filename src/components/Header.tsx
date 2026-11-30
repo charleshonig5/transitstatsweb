@@ -129,7 +129,7 @@ export default function Header() {
         backdrop-blur would otherwise become the containing block for
         position: fixed and pin the overlay to the header instead. */}
     <div
-      className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-16 bg-linear-to-b/srgb from-brand to-brand-dark transition-opacity duration-300 lg:hidden ${
+      className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-[84px] bg-linear-to-b/srgb from-brand to-brand-dark transition-opacity duration-300 lg:hidden ${
         mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       aria-hidden={!mobileOpen}
@@ -163,7 +163,7 @@ export default function Header() {
           transitionDelay: mobileOpen ? `${75 * navLinks.length}ms` : "0ms",
         }}
       >
-        <AppStoreButton size="lg" tone="white" onClick={() => setMobileOpen(false)} />
+        <AppStoreButton size="responsive" tone="white" onClick={() => setMobileOpen(false)} />
       </div>
     </div>
     </>

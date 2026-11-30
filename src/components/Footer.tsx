@@ -78,8 +78,10 @@ export default function Footer() {
               <ContactButton className={`cursor-pointer text-left ${linkClass}`}>Contact</ContactButton>
             </nav>
 
-            {/* Articles */}
-            <nav className="flex flex-col gap-2.5" aria-label="Footer articles">
+            {/* Articles. On phones this column runs beside both Pages and
+                Legal (two rows), so Legal sits straight under Pages and not
+                under the bottom of this longer list. */}
+            <nav className="row-span-2 flex flex-col gap-2.5 md:row-span-1" aria-label="Footer articles">
               <h3 className="text-xs font-medium uppercase tracking-widest text-white/40">
                 Articles
               </h3>

@@ -28,16 +28,17 @@ const CARD_WAITING = "pointer-events-none translate-y-1/2 opacity-0";
 /* Below lg there is no room for topics beside a picture, so the three
    become a row to swipe through: each topic's picture card with its title
    and text close underneath, the next one showing at the right edge. The
-   cards are as far apart as the review cards further down the page. Under
-   the longest text is a mark per topic: a pill for the one in view, a dot
-   for the others. A finger swipes the row as any scrolling row; a mouse
-   can drag it the same way. The row runs out to the screen edges (the
+   cards are as far apart as the review cards further down the page. There
+   are no marks under it (Charles, 2026-11-29: the three texts are different
+   heights, so a row of marks under the longest sat far below the others;
+   the next card showing at the edge is the cue, as in the reviews row). A
+   finger swipes the row as any scrolling row; a mouse can drag it the same
+   way. The row runs out to the screen edges (the
    page's 20 or 40 margin is given back as padding). The padding above and
    below the row is room for the cards' shadows, which a scrolling row
    would otherwise cut off (the reviews row does the same). */
 function InfoCarousel({ items }: { items: InfoItem[] }) {
   const row = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(0);
 
   /* Where the row has to be scrolled for each topic to sit at the margin. */
   const stops = (el: HTMLDivElement) => {
@@ -54,10 +55,6 @@ function InfoCarousel({ items }: { items: InfoItem[] }) {
       if (Math.abs(stop - left) < Math.abs(lefts[nearest] - left)) nearest = i;
     });
     return nearest;
-  };
-  const onScroll = () => {
-    const el = row.current;
-    if (el) setShown(topicAt(el, el.scrollLeft));
   };
   const show = (i: number) => {
     const el = row.current;
@@ -119,7 +116,6 @@ function InfoCarousel({ items }: { items: InfoItem[] }) {
     <div className="lg:hidden">
       <div
         ref={row}
-        onScroll={onScroll}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -147,24 +143,6 @@ function InfoCarousel({ items }: { items: InfoItem[] }) {
               <p className="text-sm leading-6 text-dark md:text-base md:leading-7">{item.body}</p>
             </div>
           </article>
-        ))}
-      </div>
-      <div className="relative mt-4 -mb-2 -ml-1.5 flex">
-        {items.map((item, i) => (
-          <button
-            key={item.title}
-            type="button"
-            onClick={() => show(i)}
-            aria-label={`Show ${item.title}`}
-            aria-current={i === shown ? "true" : undefined}
-            className="cursor-pointer px-1.5 py-2 transition-transform duration-200 active:scale-90"
-          >
-            <span
-              className={`block h-2.5 rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                i === shown ? "w-7 bg-brand" : "w-2.5 bg-dark/20"
-              }`}
-            />
-          </button>
         ))}
       </div>
     </div>
