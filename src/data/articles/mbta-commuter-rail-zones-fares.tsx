@@ -67,10 +67,6 @@ export default function ArticleContent() {
         from $90 to $426, and a $10 pass covers unlimited rides on every line
         all weekend.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> so riders can log every
-        MBTA trip, Commuter Rail included.
-      </p>
 
       <h2 id="at-a-glance">MBTA Commuter Rail fares at a&nbsp;glance</h2>
       <StatGrid stats={glance} />
@@ -176,7 +172,8 @@ export default function ArticleContent() {
         train up to its zone.
       </p>
       <p>
-        Our guide to{" "}
+        Commuter Rail rides count in <Link href="/">Transit Stats</Link> too, so a trip in from the
+        suburbs adds to your distance and CO₂ saved. Our guide to{" "}
         <Link href="/boston-t-subway-lines">the Boston T subway lines</Link>{" "}
         covers the subway fares and passes.
       </p>

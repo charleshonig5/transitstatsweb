@@ -26,10 +26,6 @@ export default function ArticleContent() {
         mTicket app. Each venue gets crowded before and after events, so load
         your fare for the round trip before you go.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> so riders can log every
-        MBTA trip, game days included.
-      </p>
 
       <h2 id="at-a-glance">Boston venues on the T at a&nbsp;glance</h2>
       <StatGrid stats={glance} />
@@ -73,7 +69,8 @@ export default function ArticleContent() {
         Line trains toward downtown leave Kenmore at about 20 to 1 in the
         morning, and on Friday and Saturday nights about an hour later. If a
         game looks like running late, an alert goes up on the big screen
-        before the last train.
+        before the last train. The Arrivals tab in <Link href="/">Transit Stats</Link> shows the next
+        trains at Kenmore, so you can see whether to wait out the crowd.
       </p>
       <p>
         Kenmore and Lansdowne have elevators. Fenway station doesn&rsquo;t,

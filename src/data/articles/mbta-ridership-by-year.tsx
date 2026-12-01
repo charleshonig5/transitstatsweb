@@ -61,10 +61,6 @@ export default function ArticleContent() {
         7.3% on the same months of 2025, and Commuter Rail carried more rides
         from January to September than in the same months of 2019.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> to show riders their own
-        trips, and we keep an eye on the MBTA&rsquo;s numbers too.
-      </p>
 
       <h2 id="at-a-glance">MBTA ridership at a&nbsp;glance</h2>
       <StatGrid stats={glance} />
@@ -216,6 +212,8 @@ export default function ArticleContent() {
         the subway and buses it uses automatic passenger counters where it
         can and estimates from fare data where it can&rsquo;t. Commuter Rail
         rides come from conductor counts and counts at the terminal stations.
+        <Link href="/">Transit Stats</Link> counts your own trips the same way, one ride for each train
+        or bus you take.
       </p>
       <p>
         The figures here leave out The RIDE, the MBTA&rsquo;s door to door

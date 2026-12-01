@@ -67,11 +67,6 @@ export default function ArticleContent() {
         with about 13,400 boardings a weekday. These rankings come from the
         MBTA&rsquo;s own ridership counts.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> so riders can log every
-        MBTA trip. These rankings use the MBTA&rsquo;s own counts, which cover
-        every rider, not just our users.
-      </p>
 
       <h2 id="at-a-glance">MBTA ridership at a&nbsp;glance</h2>
       <StatGrid stats={glance} />
@@ -79,7 +74,9 @@ export default function ArticleContent() {
         A boarding is one person getting on one train or bus. Someone who
         rides the Red Line to Park Street and changes to the Green Line counts
         as a boarding at both their first station and Park Street. That&rsquo;s
-        why the stations where lines meet rank so high.
+        why the stations where lines meet rank so high. These counts cover
+        every rider. In <Link href="/">Transit Stats</Link> you can see your own most ridden lines and
+        the stops you use most.
       </p>
 
       <h2 id="busiest-stations">The 10 busiest MBTA subway&nbsp;stations</h2>

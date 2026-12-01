@@ -45,11 +45,6 @@ export default function ArticleContent() {
         everyone through the end of 2026. On an average weekday in 2025
         people took 303,108 rides on MBTA buses.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> so riders can log every
-        MBTA trip, bus rides included. Its Arrivals tab shows live times for
-        bus stops and train stations, and the app is free.
-      </p>
 
       <h2 id="system">How big is the MBTA bus&nbsp;system?</h2>
       <StatGrid stats={systemStats} />
@@ -196,6 +191,8 @@ export default function ArticleContent() {
       <p>
         Each route has its own schedule. Many run from about 5 a.m. to around
         1 a.m., some stop much earlier in the evening, and a few run later.
+        For the next bus at your stop, the Arrivals tab in{" "}
+        <Link href="/">Transit Stats</Link> shows live times, and the app is free.
       </p>
       <p>
         No MBTA bus runs all night, but the 28 comes closest. From Monday to

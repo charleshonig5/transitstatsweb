@@ -28,10 +28,6 @@ export default function ArticleContent() {
         free Massport shuttle ride from the terminals, and gets downtown in
         5 to 7 minutes. Going to the airport costs $2.40 either way.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> so riders can log every
-        MBTA trip, airport runs included.
-      </p>
 
       <h2 id="overview">Logan Airport on the T at a&nbsp;glance</h2>
       <StatGrid stats={glance} />
@@ -56,7 +52,8 @@ export default function ArticleContent() {
       <p>
         From Terminal A, its first airport stop, the ride to South Station
         takes about 25 minutes in the middle of a weekday. On weekdays a bus
-        comes about every 8 minutes at midday. The first one leaves Terminal
+        comes about every 8 minutes at midday, and the Arrivals tab in{" "}
+        <Link href="/">Transit Stats</Link> shows when the next one leaves your terminal. The first one leaves Terminal
         A at about half past 5 in the morning and the last a little after 1
         a.m. The last four buses, from about half past midnight, skip World
         Trade Center and Courthouse and end on Summer Street by South Station

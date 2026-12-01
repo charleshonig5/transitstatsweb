@@ -76,10 +76,6 @@ export default function ArticleContent() {
         Lines. The first trains leave around 5 a.m. on weekdays and Saturdays
         and between about 5 and 6 a.m. on Sundays.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> so riders can log every
-        MBTA trip, the late ones included.
-      </p>
 
       <h2 id="all-night">Does the MBTA run all&nbsp;night?</h2>
       <StatGrid stats={glance} />
@@ -124,6 +120,8 @@ export default function ArticleContent() {
         A train reaches the stops in the middle of the line later than these
         times, so check the schedule for your own stop before a late trip,
         and check again once the winter schedule starts after December 12.
+        On the night, the Arrivals tab in <Link href="/">Transit Stats</Link> shows the live times at
+        your stop.
       </p>
 
       <h2 id="first-trains">When the first T trains&nbsp;leave</h2>

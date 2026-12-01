@@ -38,10 +38,6 @@ export default function ArticleContent() {
         $2.40, the same as the subway. Trips farther out cost $6.50 to $9.75.
         Four routes run all year, and four run from spring to fall.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> so riders can log every
-        MBTA trip, ferry rides included.
-      </p>
 
       <h2 id="at-a-glance">MBTA ferries at a&nbsp;glance</h2>
       <StatGrid stats={glance} />
@@ -180,6 +176,10 @@ export default function ArticleContent() {
       <p>
         You can bring a bike or scooter on board if the captain allows it.
         Walk or carry it at all times.
+      </p>
+      <p>
+        Ferry rides count in <Link href="/">Transit Stats</Link> like any other trip. They add to your
+        rides and distance, but not to your CO₂ saved.
       </p>
       <p>
         Several ferries stop at the Logan Airport Ferry Terminal. Our guide

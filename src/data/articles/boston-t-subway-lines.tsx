@@ -34,11 +34,6 @@ export default function ArticleContent() {
         trains leave between about midnight and 1 a.m., the Mattapan Trolley a
         little later, and about an hour later on Friday and Saturday nights.
       </p>
-      <p>
-        We built <Link href="/">Transit Stats</Link> so riders can log every
-        MBTA trip. Its Arrivals tab shows live times for T stations and bus
-        stops, and the app is free.
-      </p>
 
       <h2 id="the-t">What is the T in&nbsp;Boston?</h2>
       <StatGrid stats={systemStats} />
@@ -213,7 +208,8 @@ export default function ArticleContent() {
       <p>
         Those are departure times from the end of each line on the
         MBTA&rsquo;s fall 2026 schedule, so check the schedule for your own
-        stop before a late trip. We list the last
+        stop before a late trip. The Arrivals tab in <Link href="/">Transit Stats</Link> shows the next
+        trains at every T station, and the app is free. We list the last
         train from both ends of every line in{" "}
         <Link href="/does-mbta-run-24-hours">does the MBTA run 24 hours</Link>
         .
