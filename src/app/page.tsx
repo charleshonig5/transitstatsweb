@@ -284,7 +284,7 @@ export default async function Home() {
                 <h1 className="hero-rise text-4xl font-bold leading-[1.2] text-brand md:text-5xl xl:text-6xl xl:leading-[76px]">
                   Personal stats{" "}
                   <span className="block text-balance font-medium xl:whitespace-nowrap">
-                    for CTA and MBTA rides
+                    for the CTA &amp; MBTA
                   </span>
                 </h1>
                 <p
@@ -292,8 +292,8 @@ export default async function Home() {
                   style={{ "--rise-delay": "133ms" } as CSSProperties}
                 >
                   <strong>
-                    Transit Stats turns your CTA and MBTA rides into
-                    meaningful, personal data.{" "}
+                    Transit Stats turns your Chicago CTA and Boston MBTA
+                    rides into meaningful, personal data.{" "}
                   </strong>
                   Get detailed statistics, leaderboards, achievements, ride
                   history, and more from your public transit&nbsp;usage.
