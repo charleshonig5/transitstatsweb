@@ -32,8 +32,10 @@ const STACK_SIZES = "(max-width: 620px) 86vw, 580px";
 function Picture({ item, eager, showAlt = true }: { item: InfoItem; eager: boolean; showAlt?: boolean }) {
   if (item.stack) {
     return (
-      /* 24 between the two, the gap the cards keep from their text below lg. */
-      <div className="flex h-full flex-col gap-6">
+      /* 24 between the two below lg, the gap the cards keep from their text;
+         44 from lg, the gap between the cards in the swipe row and the
+         reviews (Charles 2026-12-01: "try 44 on desktop"). */
+      <div className="flex h-full flex-col gap-6 lg:gap-11">
         {item.stack.map((photo) => (
           /* Half the square's height, so below lg the Resources photo
              cards' 34 corners, not 44, which would round them into pills. */
