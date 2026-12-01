@@ -15,8 +15,11 @@ export interface ResourceItem {
 }
 
 // The tabs are the cities (Charles 2026-12-01: "the resources tabs will
-// govern city"). Chicago first: it is the app's first city.
-const CITIES: { value: PostCity; label: string }[] = [
+// govern city"), after All, which is picked first and shows every city
+// (Charles 2026-12-01: "need an all filter to be default"). Chicago before
+// Boston: it is the app's first city.
+const CITIES: { value: "all" | PostCity; label: string }[] = [
+  { value: "all", label: "All" },
   { value: "chicago", label: "Chicago" },
   { value: "boston", label: "Boston" },
 ];
@@ -37,7 +40,7 @@ export default function ResourcesBrowser({
   title: ReactNode;
   items: ResourceItem[];
 }) {
-  const [city, setCity] = useState<PostCity>("chicago");
+  const [city, setCity] = useState<"all" | PostCity>("all");
   const [query, setQuery] = useState("");
   const grid = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -45,7 +48,7 @@ export default function ResourcesBrowser({
   // Every word typed has to be somewhere in the title or the description.
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shows = (item: ResourceItem) => {
-    if (item.city !== city) return false;
+    if (city !== "all" && item.city !== city) return false;
     const text = `${item.title} ${item.description}`.toLowerCase();
     return words.every((word) => text.includes(word));
   };
