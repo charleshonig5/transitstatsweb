@@ -3,11 +3,14 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import FaqCard from "@/components/FaqCard";
 import FilterSearchHeader from "@/components/FilterSearchHeader";
+import type { PostCity } from "@/data/posts";
 
-export type FaqGroup = "info" | "features" | "privacy";
+/** The city tab a question shows under, or "both" for one that holds in
+ * every city. */
+export type FaqCity = PostCity | "both";
 
 export interface FaqItem {
-  category: FaqGroup;
+  city: FaqCity;
   question: string;
   /** The answer as plain text, for the search. */
   text: string;
@@ -15,21 +18,22 @@ export interface FaqItem {
   answer: ReactNode;
 }
 
-const CATEGORIES: { value: "all" | FaqGroup; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "info", label: "Info" },
-  { value: "features", label: "Features" },
-  { value: "privacy", label: "Privacy" },
+// The tabs are the cities, as on the Resources page (Charles 2026-12-01:
+// "same as resource article filters"). Chicago first: it is the app's first
+// city.
+const CITIES: { value: PostCity; label: string }[] = [
+  { value: "chicago", label: "Chicago" },
+  { value: "boston", label: "Boston" },
 ];
 
 /**
- * The FAQ page under its title: group pills, the search, and the cards, one
+ * The FAQ page under its title: city pills, the search, and the cards, one
  * across. The pills, the search and the gaps are the Resources page's.
  * Filtering only hides cards: every question and answer stays in the HTML
  * (and in the FAQPage JSON-LD) whatever is picked or typed.
  */
 export default function FaqBrowser({ title, items }: { title: ReactNode; items: FaqItem[] }) {
-  const [category, setCategory] = useState<"all" | FaqGroup>("all");
+  const [city, setCity] = useState<PostCity>("chicago");
   const [query, setQuery] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -37,13 +41,13 @@ export default function FaqBrowser({ title, items }: { title: ReactNode; items: 
   // Every word typed has to be somewhere in the question or the answer.
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shows = (item: FaqItem) => {
-    if (category !== "all" && item.category !== category) return false;
+    if (item.city !== city && item.city !== "both") return false;
     const text = `${item.question} ${item.text}`.toLowerCase();
     return words.every((word) => text.includes(word));
   };
   const count = items.filter(shows).length;
 
-  // On a group switch the cards now showing rise 12px and fade in.
+  // On a city switch the cards now showing rise 12px and fade in.
   // Typing in the search never animates.
   useEffect(() => {
     if (firstRender.current) {
@@ -68,20 +72,20 @@ export default function FaqBrowser({ title, items }: { title: ReactNode; items: 
         },
       );
     });
-  }, [category]);
+  }, [city]);
 
   return (
     <>
       <FilterSearchHeader
         title={title}
-        categories={CATEGORIES}
-        category={category}
-        onCategory={setCategory}
+        categories={CITIES}
+        category={city}
+        onCategory={setCity}
         query={query}
         onQuery={setQuery}
         searchId="faq-search"
         searchLabel="Search questions"
-        groupLabel="Filter questions by group"
+        groupLabel="Filter questions by city"
       />
 
       {/* One card across, 16 apart like the article FAQ's */}
