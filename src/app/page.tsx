@@ -17,14 +17,14 @@ import { shareMetadata } from "@/lib/seo";
 export const revalidate = 43200;
 
 export const metadata: Metadata = {
-  title: "Transit Stats | Chicago CTA transit app for personal stats",
+  title: "Transit Stats | CTA and MBTA transit app for personal stats",
   description:
-    "Transit Stats turns your Chicago CTA rides into meaningful, personal data. Get detailed statistics, leaderboards, achievements, ride history, and more.",
+    "Transit Stats turns your CTA and MBTA rides in Chicago and Boston into personal data. Get statistics, leaderboards, achievements, ride history and more.",
   alternates: { canonical: "https://www.transitstats.co" },
   ...shareMetadata({
-    title: "Transit Stats | Chicago CTA transit app for personal stats",
+    title: "Transit Stats | CTA and MBTA transit app for personal stats",
     description:
-      "Transit Stats turns your Chicago CTA rides into meaningful, personal data. Get detailed statistics, leaderboards, achievements, ride history, and more.",
+      "Transit Stats turns your CTA and MBTA rides in Chicago and Boston into personal data. Get statistics, leaderboards, achievements, ride history and more.",
     path: "",
   }),
 };
@@ -100,7 +100,7 @@ const features = [
     body: (
       <>
         <strong>
-          Track your Chicago CTA rides in real-time with just a press of a
+          Track your CTA and MBTA rides in real-time with just a press of a
           button.
         </strong>{" "}
         We automatically detect your line and stops, so you can watch your time
@@ -117,7 +117,7 @@ const features = [
     },
   },
   {
-    title: "In-depth CTA stats",
+    title: "In-depth transit stats",
     /* The design sets this card's text 411 wide, not 439 like the others. */
     textWidth: "xl:w-[411px]",
     body: (
@@ -189,8 +189,8 @@ const infoItems: InfoItem[] = [
     title: "Supported cities",
     body: (
       <>
-        We currently support <strong>Chicago&rsquo;s CTA transit system.</strong>{" "}
-        Boston support is coming soon and many more cities to&nbsp;follow!
+        We currently support <strong>Chicago&rsquo;s CTA and Boston&rsquo;s
+        MBTA.</strong> Many more cities are coming&nbsp;soon!
       </>
     ),
     image: "/images/home/info-chicago.jpg",
@@ -206,7 +206,7 @@ const infoItems: InfoItem[] = [
       <>
         Every time you choose the train or bus over driving,{" "}
         <strong>you&rsquo;re making an environmental difference.</strong>{" "}
-        Chicago&nbsp;riders have saved over 52,000&nbsp;kg of CO₂ together
+        Our&nbsp;riders have saved over 52,000&nbsp;kg of CO₂ together
         so&nbsp;far.
       </>
     ),
@@ -284,7 +284,7 @@ export default async function Home() {
                 <h1 className="hero-rise text-4xl font-bold leading-[1.2] text-brand md:text-5xl xl:text-6xl xl:leading-[76px]">
                   Personal stats{" "}
                   <span className="block text-balance font-medium xl:whitespace-nowrap">
-                    for CTA transit rides
+                    for CTA and MBTA rides
                   </span>
                 </h1>
                 <p
@@ -292,8 +292,8 @@ export default async function Home() {
                   style={{ "--rise-delay": "133ms" } as CSSProperties}
                 >
                   <strong>
-                    Transit Stats turns your Chicago CTA rides into meaningful,
-                    personal data.{" "}
+                    Transit Stats turns your CTA and MBTA rides into
+                    meaningful, personal data.{" "}
                   </strong>
                   Get detailed statistics, leaderboards, achievements, ride
                   history, and more from your public transit&nbsp;usage.

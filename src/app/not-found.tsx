@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description:
-    "The page you're looking for doesn't exist. Head back to Transit Stats to explore Chicago CTA data, rider stats, and transit insights.",
+    "The page you're looking for doesn't exist. Head back to Transit Stats to explore CTA and MBTA data, rider stats, and transit insights.",
   robots: { index: false, follow: true },
 };
 

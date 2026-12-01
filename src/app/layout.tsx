@@ -9,11 +9,11 @@ import { Analytics } from "@vercel/analytics/next";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.transitstats.co"),
   title: {
-    default: "Transit Stats | Chicago CTA transit app for personal stats",
+    default: "Transit Stats | CTA and MBTA transit app for personal stats",
     template: "%s | Transit Stats",
   },
   description:
-    "Transit Stats turns your Chicago CTA rides into meaningful, personal data. Get detailed statistics, leaderboards, achievements, ride history, and more.",
+    "Transit Stats turns your CTA and MBTA rides in Chicago and Boston into personal data. Get statistics, leaderboards, achievements, ride history and more.",
   keywords: [
     "transit stats",
     "transit data",
@@ -32,6 +32,13 @@ export const metadata: Metadata = {
     "transit app",
     "Chicago L tracker",
     "CTA bus tracker",
+    "MBTA stats",
+    "MBTA data",
+    "MBTA tracker",
+    "Boston transit",
+    "Boston transit data",
+    "MBTA",
+    "Boston T tracker",
   ],
   authors: [{ name: "Transit Stats" }],
   creator: "Transit Stats",
@@ -41,23 +48,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.transitstats.co",
     siteName: "Transit Stats",
-    title: "Transit Stats | Chicago CTA transit app for personal stats",
+    title: "Transit Stats | CTA and MBTA transit app for personal stats",
     description:
-      "The best CTA tracker app — view Chicago transit data, in-depth CTA stats, city leaderboards, and measure your CO₂ impact. Free on iPhone.",
+      "The CTA and MBTA tracker app. See your Chicago and Boston transit data, in-depth stats and city leaderboards, and measure your CO₂ impact. Free on iPhone.",
     images: [
       {
         url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Transit Stats | Chicago CTA transit app for personal stats",
+        alt: "Transit Stats | CTA and MBTA transit app for personal stats",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Transit Stats | Chicago CTA transit app for personal stats",
+    title: "Transit Stats | CTA and MBTA transit app for personal stats",
     description:
-      "The best CTA tracker app — view Chicago transit data, in-depth CTA stats, city leaderboards, and measure your CO₂ impact.",
+      "The CTA and MBTA tracker app. See your Chicago and Boston transit data, in-depth stats and city leaderboards, and measure your CO₂ impact.",
     images: ["/images/og-image.png"],
   },
   robots: {
@@ -111,7 +118,7 @@ export default function RootLayout({
               operatingSystem: "iOS",
               applicationCategory: "TravelApplication",
               description:
-                "Transit Stats is the best CTA tracker app for Chicago transit. View personal CTA stats and transit data, auto-track rides, climb city leaderboards, unlock achievements, and measure your CO₂ savings.",
+                "Transit Stats is a CTA and MBTA tracker app for Chicago and Boston transit. View your personal transit stats, auto-track rides, climb city leaderboards, unlock achievements, and measure your CO₂ savings.",
               url: "https://www.transitstats.co",
               downloadUrl: "https://apps.apple.com/us/app/transit-stats-cta-analytics/id6747690858",
               offers: {
@@ -126,7 +133,7 @@ export default function RootLayout({
               },
               featureList: [
                 "Auto live tracking",
-                "Live CTA arrival times",
+                "Live CTA and MBTA arrival times",
                 "In-depth transit stats",
                 "City leaderboards",
                 "Ride history",
@@ -144,7 +151,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: "Transit Stats",
-              alternateName: ["CTA Tracker", "Chicago Transit Data"],
+              alternateName: ["CTA Tracker", "MBTA Tracker", "Chicago Transit Data", "Boston Transit Data"],
               url: "https://www.transitstats.co",
             }),
           }}
@@ -160,7 +167,7 @@ export default function RootLayout({
               url: "https://www.transitstats.co",
               logo: "https://www.transitstats.co/images/og-image.png",
               description:
-                "Transit Stats is a Chicago transit data app that turns your CTA rides into personal statistics — showing real CTA stats, environmental impact, and transit patterns. The leading CTA tracker built in Chicago.",
+                "Transit Stats is a transit data app for Chicago and Boston that turns your CTA and MBTA rides into personal statistics, with your stats, environmental impact and transit patterns. Built in Chicago.",
               sameAs: [
                 "https://www.instagram.com/transitstats/",
                 "https://www.tiktok.com/@transitstats",
@@ -170,11 +177,18 @@ export default function RootLayout({
                 contactType: "customer support",
                 url: "https://www.transitstats.co/?contact",
               },
-              areaServed: {
-                "@type": "City",
-                name: "Chicago",
-                sameAs: "https://en.wikipedia.org/wiki/Chicago",
-              },
+              areaServed: [
+                {
+                  "@type": "City",
+                  name: "Chicago",
+                  sameAs: "https://en.wikipedia.org/wiki/Chicago",
+                },
+                {
+                  "@type": "City",
+                  name: "Boston",
+                  sameAs: "https://en.wikipedia.org/wiki/Boston",
+                },
+              ],
             }),
           }}
         />

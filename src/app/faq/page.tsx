@@ -6,14 +6,14 @@ import FaqBrowser, { type FaqGroup } from "@/components/FaqBrowser";
 import { shareMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "CTA Tracker FAQ",
+  title: "CTA and MBTA Tracker FAQ",
   description:
-    "FAQ about Transit Stats, Chicago's CTA tracker. Learn how ride tracking works, CTA data usage, battery impact, privacy, Ventra compatibility, and more.",
+    "FAQ about Transit Stats, the CTA and MBTA tracker for Chicago and Boston. Ride tracking, live arrivals, battery, privacy, Ventra, CharlieCard and more.",
   alternates: { canonical: "https://www.transitstats.co/faq" },
   ...shareMetadata({
-    title: "CTA Tracker FAQ | Transit Stats",
+    title: "CTA and MBTA Tracker FAQ | Transit Stats",
     description:
-      "FAQ about Transit Stats, Chicago's CTA tracker. Learn how ride tracking works, CTA data usage, battery impact, privacy, Ventra compatibility, and more.",
+      "FAQ about Transit Stats, the CTA and MBTA tracker for Chicago and Boston. Ride tracking, live arrivals, battery, privacy, Ventra, CharlieCard and more.",
     path: "/faq",
   }),
 };
@@ -31,13 +31,13 @@ const faqs: PageFaq[] = [
     category: "features",
     question: "How does ride tracking work?",
     answer:
-      "Tap Start live ride and Transit Stats works as your personal CTA tracker. The app looks for CTA stops within about 150 meters and suggests your line and starting stop, or you can pick them yourself. While you ride, GPS measures your distance, and when you end the ride, the app suggests the stop you got off at. It works on all eight L lines (Red, Blue, Brown, Green, Orange, Pink, Purple, and Yellow) and every CTA bus route. Forgot to track a ride? Add it afterward, and autofill estimates the time and distance from the stops you pick.",
+      "Tap Start live ride and Transit Stats works as your personal CTA or MBTA tracker. The app looks for stops within about 150 meters and suggests your line and starting stop, or you can pick them yourself. While you ride, GPS measures your distance, and when you end the ride, the app suggests the stop you got off at. In Chicago it works on all eight L lines and every CTA bus route. In Boston it works on the subway, the Silver Line, every MBTA bus route, Commuter Rail and the ferries. Forgot to track a ride? Add it afterward, and autofill estimates the time and distance from the stops you pick.",
   },
   {
     category: "info",
-    question: "Does Transit Stats show real-time CTA arrivals?",
+    question: "Does Transit Stats show real-time arrivals?",
     answer:
-      "Yes. The Arrivals tab shows live arrival times for CTA train stations and bus stops, using the CTA’s own Train Tracker and Bus Tracker data. It keeps the stops you use most in one place, lets you search for any stop or route, and with location on, shows the stops nearest you. Transit Stats also shows CTA service alerts, so you’ll hear about delays and reroutes on the lines you ride.",
+      "Yes. The Arrivals tab shows live arrival times for train stations and bus stops in your city, using the CTA’s Train Tracker and Bus Tracker data in Chicago and the MBTA’s live data in Boston. It keeps the stops you use most in one place, lets you search for any stop or route, and with location on, shows the stops nearest you. Transit Stats also shows service alerts, so you’ll hear about delays and reroutes on the lines you ride.",
   },
   {
     category: "info",
@@ -59,15 +59,21 @@ const faqs: PageFaq[] = [
   },
   {
     category: "info",
+    question: "Do I need a CharlieCard to use this app?",
+    answer:
+      "No. Transit Stats doesn\u2019t connect to your CharlieCard, CharlieTicket or any payment method. You pay the MBTA the usual way, and Transit Stats keeps your rides, your distance, the CO\u2082 you saved and where you rank on the Boston leaderboards.",
+  },
+  {
+    category: "info",
     question: "Is Transit Stats free?",
     answer:
-      "Yes! CTA ride tracking, in-depth stats, achievements, and city leaderboards are all free, and you get full access to your transit data without paying a cent. Transit Stats PRO is a $2.99 one-time purchase that lets you export your ride data as a CSV file and supports continued development. We believe every Chicago rider deserves access to their own stats.",
+      "Yes! Ride tracking, in-depth stats, achievements, and city leaderboards are all free in Chicago and Boston, and you get full access to your transit data without paying a cent. Transit Stats PRO is a $2.99 one-time purchase that lets you export your ride data as a CSV file and supports continued development. We believe every rider deserves access to their own stats.",
   },
   {
     category: "features",
     question: "How often do leaderboards update?",
     answer:
-      "Your own stats update right after every ride. Citywide leaderboards refresh every 2 hours from 5 AM to midnight, Chicago time, so your rank catches up at the next refresh. You can rank by rides, distance, or CO\u2082 saved over the last week, month, year, or all time.",
+      "Your own stats update right after every ride. Citywide leaderboards refresh every 2 hours from 5 AM to midnight, on your city\u2019s local time, so your rank catches up at the next refresh. You can rank by rides, distance, or CO\u2082 saved over the last week, month, year, or all time.",
   },
   {
     category: "privacy",
@@ -77,57 +83,57 @@ const faqs: PageFaq[] = [
   },
   {
     category: "info",
-    question: "What CTA lines and bus routes does Transit Stats support?",
+    question: "What lines and routes does Transit Stats support?",
     answer:
-      "Transit Stats supports every CTA train line and bus route in Chicago. That includes all eight L lines (Red, Blue, Brown, Green, Orange, Pink, Purple, and Yellow) plus the full CTA bus network with over 100 routes. Whether you're commuting on the Red Line from Howard to 95th or catching the #8 Halsted bus, the app tracks your ride and adds it to your personal transit stats. We refresh our route and stop data every month from the CTA’s official schedule data, so new and changed routes show up in the app.",
+      "In Chicago, every CTA train line and bus route. That includes all eight L lines (Red, Blue, Brown, Green, Orange, Pink, Purple, and Yellow) plus the full CTA bus network with over 100 routes. In Boston, the Red, Orange and Blue Lines, every Green Line branch, the Mattapan Trolley, the Silver Line, every MBTA bus route, Commuter Rail and the MBTA ferries. We refresh our route and stop data from each agency\u2019s official schedule data, every month for the CTA and every day for the MBTA, so new and changed routes show up in the app.",
   },
   {
     category: "features",
-    question: "Does Transit Stats show CTA service alerts?",
+    question: "Does Transit Stats show service alerts?",
     answer:
-      "Yes. Current CTA service alerts, like delays, reroutes, and station issues, show up on the app\u2019s home screen, and the Service alerts page lists every one. Tap My lines to see only alerts for the L lines, bus routes, and stations you\u2019ve ridden in the last 60 days, or switch to all, train, or bus. Alerts come straight from the CTA and refresh every 10 minutes.",
+      "Yes. Current service alerts for your city, like delays, reroutes, and station issues, show up on the app\u2019s home screen, and the Service alerts page lists every one. Tap My lines to see only alerts for the lines and stations you\u2019ve ridden in the last 60 days. Alerts come straight from the CTA or the MBTA and refresh every 10 minutes.",
   },
   {
     category: "features",
     question: "How are CO\u2082 savings calculated?",
     answer:
-      "Every ride you track gets a CO\u2082 estimate based on its distance. Transit Stats credits 0.2 kg of CO\u2082 per kilometer on the L and 0.15 kg per kilometer on the bus, compared with making the same trip by car. A typical 3.6-mile ride saves about 1 kg. Across more than 48,000 tracked rides, Transit Stats riders have saved over 52,000 kg of CO\u2082.",
+      "Every ride you track gets a CO\u2082 estimate based on its distance. Transit Stats credits 0.2 kg of CO\u2082 per kilometer on the L and the Boston subway, 0.11 kg on Commuter Rail and 0.15 kg on the bus, compared with making the same trip by car. Ferries count as no saving. A typical 3.6-mile ride saves about 1 kg. Across more than 48,000 tracked rides, Transit Stats riders have saved over 52,000 kg of CO\u2082.",
     answerJsx: (
       <>
-        Every ride you track gets a CO₂ estimate based on its distance. Transit Stats credits 0.2 kg of CO₂ per kilometer on the L and 0.15 kg per kilometer on the bus, compared with making the same trip by car. A typical 3.6-mile ride saves about 1 kg. Across more than 48,000 tracked rides, Transit Stats riders have saved over 52,000 kg of CO₂.{" "}
+        Every ride you track gets a CO₂ estimate based on its distance. Transit Stats credits 0.2 kg of CO₂ per kilometer on the L and the Boston subway, 0.11 kg on Commuter Rail and 0.15 kg on the bus, compared with making the same trip by car. Ferries count as no saving. A typical 3.6-mile ride saves about 1 kg. Across more than 48,000 tracked rides, Transit Stats riders have saved over 52,000 kg of CO₂.{" "}
         <Link href="/co2-savings-cta-riders" className="text-brand underline underline-offset-2 transition-all hover:text-brand-dark active:opacity-60">See the full CO₂ data</Link>.
       </>
     ),
   },
   {
     category: "features",
-    question: "Can I see my complete CTA ride history?",
+    question: "Can I see my complete ride history?",
     answer:
-      "Yes. Transit Stats saves every ride you track in a complete CTA ride history. Each ride shows the line, date, time, start and end stops, distance, and how long it took, and you can open any ride to see its route on a map. Filter by all, train, or bus to find a trip. The coverage map shows every stop you've visited, how many times you've been there, and how much of the CTA system you've covered. It's a personal logbook of every CTA trip you've taken.",
+      "Yes. Transit Stats saves every ride you track in a complete ride history for each city. Each ride shows the line, date, time, start and end stops, distance, and how long it took, and you can open any ride to see its route on a map. Filter by mode to find a trip. The coverage map shows every stop you've visited, how many times you've been there, and how much of the CTA or MBTA system you've covered. It's a personal logbook of every trip you've taken.",
   },
   {
     category: "features",
     question: "Can I export my ride data?",
     answer:
-      "Yes, with Transit Stats PRO. Go to Profile > Data export and the app turns your complete CTA ride history into a CSV file: the date, start and end times, train or bus, line, stops, distance, duration, and CO₂ saved for every ride. Save it to Files, email it to yourself, or open it in Excel or Google Sheets.",
+      "Yes, with Transit Stats PRO. Go to Profile > Data export and the app turns your complete ride history into a CSV file: the date, start and end times, train or bus, line, stops, distance, duration, and CO₂ saved for every ride. Save it to Files, email it to yourself, or open it in Excel or Google Sheets.",
   },
   {
     category: "info",
     question: "Is Transit Stats available on Android?",
     answer:
-      "No. Transit Stats is available for iPhone as a free download on the Apple App Store, with full access to live CTA ride tracking, personal transit stats, achievements, city leaderboards, and CO\u2082 savings. Your account is saved to the cloud, so you can switch iPhones without losing your Chicago transit data or ride history.",
+      "No. Transit Stats is available for iPhone as a free download on the Apple App Store, with full access to live ride tracking in Chicago and Boston, personal transit stats, achievements, city leaderboards, and CO\u2082 savings. Your account is saved to the cloud, so you can switch iPhones without losing your transit data or ride history.",
   },
   {
     category: "features",
     question: "What are achievements and how do I unlock them?",
     answer:
-      "Achievements are milestones you earn by riding the CTA. Transit Stats checks your rides and awards them automatically. There are 40 in all, covering total rides, distance, CO₂ saved, riding streaks, and exploration, like your first 10 rides, riding every L line, logging 100 miles, or riding 25 different bus routes. They give you something to work toward and a reason to try parts of the Chicago transit system you haven't ridden yet.",
+      "Achievements are milestones you earn by riding transit. Transit Stats checks your rides and awards them automatically. There are 40 in Chicago and 45 in Boston, covering total rides, distance, CO₂ saved, riding streaks, and exploration, like your first 10 rides, riding every L line or every Green Line branch, or logging 100 miles. They give you something to work toward and a reason to try parts of your city's transit system you haven't ridden yet.",
   },
   {
     category: "features",
-    question: "Can I see my all-time CTA stats?",
+    question: "Can I see my all-time transit stats?",
     answer:
-      "Yes. Your stats page shows your total CTA rides, distance, time on transit, money spent, CO\u2082 saved, longest ride, and longest riding streak. Filter by train or bus and by the last week, month, year, or all time. Tap any stat for the details, like your top lines or the stops you visit most on your top line. Everything updates automatically after each ride.",
+      "Yes. Your stats page shows your total rides, distance, time on transit, money spent, CO\u2082 saved, longest ride, and longest riding streak for your city. Filter by mode and by the last week, month, year, or all time. Tap any stat for the details, like your top lines or the stops you visit most on your top line. Everything updates automatically after each ride.",
   },
 ];
 

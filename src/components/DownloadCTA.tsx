@@ -22,7 +22,7 @@ export default function DownloadCTA({ size = "default" }: DownloadCTAProps) {
           Try Transit Stats for&nbsp;free!
         </p>
         <p className="text-sm text-white md:text-base lg:text-xl lg:leading-[27px]">
-          Available on iPhone. No Ventra account&nbsp;needed.
+          Available on iPhone. No Ventra or CharlieCard account&nbsp;needed.
         </p>
       </div>
       {/* The hero button's sizes: the header's size on phones */}
