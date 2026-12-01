@@ -293,6 +293,9 @@ export default function ArticleContent() {
         other apps in <Link href="/best-cta-apps">the best CTA apps</Link>. If
         you ride the bus as well, we wrote{" "}
         <Link href="/chicago-cta-bus-guide">a guide to CTA buses</Link> too.
+        Riding in Boston as well? Our guide to{" "}
+        <Link href="/boston-t-subway-lines">the Boston T subway lines</Link>{" "}
+        covers the MBTA.
       </p>
 
       <h2 id="most-ridden">The L lines Transit Stats riders log&nbsp;most</h2>

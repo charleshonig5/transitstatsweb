@@ -2,7 +2,9 @@ import Link from "next/link";
 import { posts } from "@/data/posts";
 
 export default function RelatedPosts({ currentSlug }: { currentSlug: string }) {
-  const related = posts.filter((p) => p.slug !== currentSlug).slice(0, 2);
+  // The same city's articles, newest first.
+  const city = posts.find((p) => p.slug === currentSlug)?.city;
+  const related = posts.filter((p) => p.slug !== currentSlug && p.city === city).slice(0, 2);
   if (related.length === 0) return null;
 
   return (

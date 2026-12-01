@@ -4,25 +4,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import FilterSearchHeader from "@/components/FilterSearchHeader";
-import type { PostCategory } from "@/data/posts";
+import type { PostCity } from "@/data/posts";
 
 export interface ResourceItem {
   slug: string;
   title: string;
   description: string;
   imageAlt: string;
-  category: PostCategory;
+  city: PostCity;
 }
 
-const CATEGORIES: { value: "all" | PostCategory; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "guides", label: "Guides" },
-  { value: "cta-data", label: "CTA data" },
-  { value: "app-data", label: "App data" },
+// The tabs are the cities (Charles 2026-12-01: "the resources tabs will
+// govern city"). Chicago first: it is the app's first city.
+const CITIES: { value: PostCity; label: string }[] = [
+  { value: "chicago", label: "Chicago" },
+  { value: "boston", label: "Boston" },
 ];
 
 /**
- * The Resources page under its title: category pills, the search, and the
+ * The Resources page under its title: city pills, the search, and the
  * article grid. Filtering only hides cards: every article stays in the HTML
  * (and in the ItemList JSON-LD) whatever is picked or typed.
  *
@@ -37,7 +37,7 @@ export default function ResourcesBrowser({
   title: ReactNode;
   items: ResourceItem[];
 }) {
-  const [category, setCategory] = useState<"all" | PostCategory>("all");
+  const [city, setCity] = useState<PostCity>("chicago");
   const [query, setQuery] = useState("");
   const grid = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -45,13 +45,13 @@ export default function ResourcesBrowser({
   // Every word typed has to be somewhere in the title or the description.
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shows = (item: ResourceItem) => {
-    if (category !== "all" && item.category !== category) return false;
+    if (item.city !== city) return false;
     const text = `${item.title} ${item.description}`.toLowerCase();
     return words.every((word) => text.includes(word));
   };
   const count = items.filter(shows).length;
 
-  // On a category switch the cards now showing rise 12px and fade in.
+  // On a city switch the cards now showing rise 12px and fade in.
   // Typing in the search never animates.
   useEffect(() => {
     if (firstRender.current) {
@@ -76,20 +76,20 @@ export default function ResourcesBrowser({
         },
       );
     });
-  }, [category]);
+  }, [city]);
 
   return (
     <>
       <FilterSearchHeader
         title={title}
-        categories={CATEGORIES}
-        category={category}
-        onCategory={setCategory}
+        categories={CITIES}
+        category={city}
+        onCategory={setCity}
         query={query}
         onQuery={setQuery}
         searchId="resources-search"
         searchLabel="Search articles"
-        groupLabel="Filter articles by category"
+        groupLabel="Filter articles by city"
       />
 
       <div

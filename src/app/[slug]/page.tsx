@@ -23,9 +23,25 @@ import LongestCtaBusRoutesTrainLines from "@/data/articles/longest-cta-bus-route
 import WhichCtaLinesRun24Hours from "@/data/articles/which-cta-lines-run-24-hours";
 import RideEveryCtaLStation from "@/data/articles/ride-every-cta-l-station";
 import ChicagoCtaBusGuide from "@/data/articles/chicago-cta-bus-guide";
+import BostonTSubwayLines from "@/data/articles/boston-t-subway-lines";
+import MbtaBusGuide from "@/data/articles/mbta-bus-guide";
+import MbtaLoganAirport from "@/data/articles/mbta-logan-airport";
+import DoesMbtaRun24Hours from "@/data/articles/does-mbta-run-24-hours";
+import LongestMbtaRoutesLines from "@/data/articles/longest-mbta-routes-lines";
+import MbtaCommuterRailZonesFares from "@/data/articles/mbta-commuter-rail-zones-fares";
+import MbtaFerryGuide from "@/data/articles/mbta-ferry-guide";
+import BusiestMbtaStationsBusRoutes from "@/data/articles/busiest-mbta-stations-bus-routes";
 import ChicagoLTrainLines from "@/data/articles/chicago-l-train-lines";
 
 const articleContent: Record<string, ReactNode> = {
+  "boston-t-subway-lines": <BostonTSubwayLines />,
+  "mbta-bus-guide": <MbtaBusGuide />,
+  "mbta-logan-airport": <MbtaLoganAirport />,
+  "does-mbta-run-24-hours": <DoesMbtaRun24Hours />,
+  "longest-mbta-routes-lines": <LongestMbtaRoutesLines />,
+  "mbta-commuter-rail-zones-fares": <MbtaCommuterRailZonesFares />,
+  "mbta-ferry-guide": <MbtaFerryGuide />,
+  "busiest-mbta-stations-bus-routes": <BusiestMbtaStationsBusRoutes />,
   "chicago-l-train-lines": <ChicagoLTrainLines />,
   "chicago-cta-bus-guide": <ChicagoCtaBusGuide />,
   "ride-every-cta-l-station": <RideEveryCtaLStation />,

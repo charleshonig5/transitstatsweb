@@ -29,11 +29,57 @@ implementation.
      (share cards and structured data; keep under ~500 KB)
    Muted, natural-light street or station photography of the CTA, in family
    with the existing covers. Pexels photos are free for commercial use.
+   When Pexels has nothing strong for a city, use Unsplash, free license
+   only (never an Unsplash+ photo). Pick photos that show the real system
+   (its trains, buses, stations or signs) and match the article. Check the
+   photo's own location and description, and zoom in to read signs and
+   route names, so the cover is what the alt text says it is.
 5. **Links** - link to 2-3 related articles from the body, add a link back
    from at least one existing article, and add the article to the footer's
    Articles column (`src/components/Footer.tsx`). The sitemap, Resources
    page, share tags, Article/Breadcrumb/FAQPage JSON-LD and the FAQ cards
    come from `posts.ts` automatically.
+
+## The process for each article
+
+One article at a time, start to finish, before the next one starts.
+
+1. **Research.** Every non-data fact is read on a live page of the
+   agency's own site first (transitchicago.com, mbta.com). Every number is
+   computed from its source (the agency's data feed or open data portal),
+   never copied from memory or another article. Keep the source for each
+   fact; they become the Sources list.
+2. **Write the whole article** to the pattern above and the voice rules
+   below: content file, registration, `posts.ts` entry, cover, links.
+3. **Audit it for perfection.**
+   - Accuracy: re-check every number and claim against its source, and
+     read every superlative for its scope ("the busiest", "the first",
+     "of these years").
+   - Sources: every outside fact has a link in the Sources list.
+   - Voice: run the /humanizer skill on the article file and its FAQ
+     answers (list what still reads as machine written, then fix it),
+     then grep the copy (body, headings,
+     source notes, title, description, FAQ) for colons, semicolons,
+     dashes, "says|lists|we found|we read|we checked" and dated
+     "read on / searched on" lines.
+   - Site patterns: only the shared components; no h2 that repeats
+     another article's h2 word for word; title and description lengths;
+     the H1 does not leave one word alone on a line at desktop.
+   - Search and AI answers: the title carries the main search phrase;
+     the description gives the answer and that phrase; the first
+     paragraph answers the main question with numbers, in a form an AI
+     answer can quote whole; h2s read like the questions people search
+     ("Does the MBTA run 24 hours?"); every FAQ is a question people ask,
+     answered in one to three plain sentences that match the body; the
+     article links to two or three related ones and gets a link back;
+     the Article, Breadcrumb and FAQPage JSON-LD render (they come from
+     `posts.ts`).
+   - The page itself: lint, build, then read the rendered page top to
+     bottom at 375px and desktop (see Checks before publishing).
+   - An independent reviewer reads the finished article against its
+     sources and reports anything wrong. Fix what it finds.
+4. **Show Charles on localhost.** Nothing is committed to `main` or
+   pushed without his word: every push to `main` deploys to production.
 
 ## Writing
 
@@ -47,8 +93,35 @@ implementation.
   not total rail rides).
 - Read the rendered page top to bottom, then run the humanizer pass: no
   filler, "not just X", slogan endings, or puffery.
+- No colons, semicolons or dashes anywhere in new copy (body, list items,
+  headings, source notes, title, description, FAQ). Avoid clock times with
+  a colon ("between 5 and 6 a.m."), and write source links as
+  "MBTA, Fares" rather than "MBTA: Fares".
+- State facts directly. No chains of "the CTA says" or "the listing
+  says", and no lines about our own research ("we checked", "we read",
+  "we searched on November 22"). One plain "the MBTA says" for a claim
+  that is the agency's own is fine. At most "as of November 2026" where a
+  fact can change.
+- Wherever an article tells readers which app to use for something
+  Transit Stats does (tracking rides, stats, arrivals), Transit Stats
+  comes first and links to "/". Describe it by what it does and that it
+  is free. Never the upgrade price, version numbers or ads.
+- A city must be live in the public App Store version before an article
+  tells its riders to track rides there with Transit Stats.
 
 ## Data sources
+
+Boston (MBTA):
+
+- The MBTA's V3 API (`api-v3.mbta.com`, public, read without a key):
+  routes, stops, trips and schedules, for station counts, terminals, line
+  lengths and first and last trips.
+- mbta.com pages for fares, hours, history, accessibility and how to
+  ride.
+- MBTA open data portal (`mbta-massdot.opendata.arcgis.com`) for
+  ridership.
+
+Chicago (CTA):
 
 - City of Chicago open data (Socrata): `6iiy-9s97` CTA daily boarding
   totals, `5neh-572f` L station entries, `jyb9-n7fm` bus route totals.

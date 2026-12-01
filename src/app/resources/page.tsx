@@ -60,12 +60,12 @@ export default function ResourcesPage() {
               Resources
             </h1>
           }
-          items={posts.map(({ slug, title, description, imageAlt, category }) => ({
+          items={posts.map(({ slug, title, description, imageAlt, city }) => ({
             slug,
             title,
             description,
             imageAlt,
-            category,
+            city,
           }))}
         />
         <div className="mt-20 md:mt-[148px] xl:mt-50">

@@ -13,8 +13,13 @@ export interface Section {
    Transit Stats. */
 export type PostCategory = "guides" | "cta-data" | "app-data";
 
+/* The city an article is about. The Resources page's tabs are the cities,
+   and "More resources" under an article suggests the same city's. */
+export type PostCity = "chicago" | "boston";
+
 export interface Post {
   slug: string;
+  city: PostCity;
   category: PostCategory;
   title: string;
   subtitle: string;
@@ -31,7 +36,438 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "busiest-mbta-stations-bus-routes",
+    city: "boston",
+    category: "cta-data",
+    title: "Busiest MBTA subway stations and bus routes",
+    subtitle:
+      "Downtown Crossing is the busiest MBTA subway station and the 66 the busiest bus route. See the top 10 subway stations and bus routes by weekday riders.",
+    description:
+      "Downtown Crossing is the busiest MBTA subway station and the 66 the busiest bus route. See the top 10 subway stations and bus routes by weekday riders.",
+    imageAlt: "Riders heading down into Harvard station in Cambridge under its red Buses and Trains sign",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "at-a-glance", label: "At a glance" },
+      { id: "busiest-stations", label: "Busiest stations" },
+      { id: "weekends", label: "Weekends" },
+      { id: "lines", label: "Lines" },
+      { id: "quietest", label: "Quietest stations" },
+      { id: "busiest-routes", label: "Busiest bus routes" },
+      { id: "bus-stations", label: "Bus stations" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "What is the busiest MBTA subway station?",
+        answer:
+          "Downtown Crossing, with about 40,300 boardings on an average weekday in fall 2025, just ahead of Park Street. On weekends Park Street is the busiest.",
+      },
+      {
+        question: "What is the busiest MBTA bus route?",
+        answer:
+          "The 66 between Harvard and Nubian, with about 13,400 boardings on an average weekday in fall 2025. The 116, 23, 28 and 1 come next.",
+      },
+      {
+        question: "Which MBTA subway line has the most riders?",
+        answer:
+          "The Red Line, with about 169,000 boardings on an average weekday in fall 2025. The Orange Line is second, then the Green Line and the Blue Line.",
+      },
+      {
+        question: "What is the least used MBTA subway station?",
+        answer:
+          "On the Red, Orange, Blue and Green Lines, Green Line surface stops are the quietest. Woodland and Waban on the D branch and Heath Street on the E branch each had under 200 boardings on an average weekday in fall 2025.",
+      },
+      {
+        question: "How many people ride the MBTA subway each day?",
+        answer:
+          "The Red, Orange, Blue and Green Lines had about 474,000 boardings on an average weekday in fall 2025. A rider who changes lines counts once for each train.",
+      },
+    ],
+  },
+  {
+    slug: "mbta-ferry-guide",
+    city: "boston",
+    category: "guides",
+    title: "MBTA ferry routes, fares and docks",
+    subtitle:
+      "The MBTA runs eight ferry routes across Boston Harbor. See every route and dock, which run all year, the $2.40 to $9.75 fares, passes and how to pay.",
+    description:
+      "The MBTA runs eight ferry routes across Boston Harbor. See every route and dock, which run all year, the $2.40 to $9.75 fares, passes and how to pay.",
+    imageAlt:
+      "Boston's downtown waterfront across the harbor at dusk, seen from Fan Pier in the Seaport",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "at-a-glance", label: "At a glance" },
+      { id: "routes", label: "Routes" },
+      { id: "docks", label: "Docks" },
+      { id: "fares", label: "Fares" },
+      { id: "paying", label: "Paying" },
+      { id: "riding", label: "Riding" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "How much is the ferry in Boston?",
+        answer:
+          "An MBTA ferry trip inside the inner harbor costs $2.40, the same as the subway. Trips to Winthrop or Quincy cost $6.50, to Lynn $7.00 and to Hingham or Hull $9.75.",
+      },
+      {
+        question: "What ferries does the MBTA run?",
+        answer:
+          "Eight routes. The Hingham, Hingham and Hull, Charlestown and Harbor Loop ferries run all year. The East Boston, Lynn, Winthrop and Quincy ferries run from spring to fall.",
+      },
+      {
+        question: "Where do MBTA ferries leave from in Boston?",
+        answer:
+          "From five docks near downtown. Long Wharf (South) for Charlestown, Long Wharf (North) for Logan, Hingham, Hull, Lynn and East Boston, Lovejoy Wharf by North Station for the Harbor Loop, Central Wharf by the Aquarium for Winthrop and Quincy, and Rowes Wharf for the direct Hingham boats.",
+      },
+      {
+        question: "Can I use a CharlieCard on the ferry?",
+        answer:
+          "No. Pay with a contactless card or phone, the mTicket app, a paper ticket or cash, except that the East Boston and direct Hingham boats don't take cash. Zone 1A CharlieTicket passes cover any trip inside the inner harbor.",
+      },
+      {
+        question: "Do Boston ferries run in winter?",
+        answer:
+          "Four routes run all year, the Hingham, Hingham and Hull, Charlestown and Harbor Loop ferries. In early December 2026 all eight have weekday trips, but on Saturdays only the East Boston and Charlestown boats run.",
+      },
+    ],
+  },
+  {
+    slug: "mbta-commuter-rail-zones-fares",
+    city: "boston",
+    category: "guides",
+    title: "MBTA Commuter Rail zones and fares",
+    subtitle:
+      "MBTA Commuter Rail fares run from $2.40 in Zone 1A to $13.25 to Zone 10. How the 11 zones work, interzone fares, monthly passes and the $10 weekend pass.",
+    description:
+      "MBTA Commuter Rail fares run from $2.40 in Zone 1A to $13.25 to Zone 10. How the 11 zones work, interzone fares, monthly passes and the $10 weekend pass.",
+    imageAlt:
+      "An MBTA Commuter Rail train passing under the Zakim Bridge near North Station at sunset",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "at-a-glance", label: "At a glance" },
+      { id: "zones", label: "Zones" },
+      { id: "fares", label: "Fares" },
+      { id: "passes", label: "Passes" },
+      { id: "stations", label: "Stations" },
+      { id: "buying", label: "Buying tickets" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "How much is the MBTA Commuter Rail?",
+        answer:
+          "A one way ride costs $2.40 inside Zone 1A and up to $13.25 to Zone 10, depending on how far out your station is. Monthly passes cost $90 to $426, and a $10 pass covers unlimited rides on every line all weekend.",
+      },
+      {
+        question: "How do MBTA Commuter Rail zones work?",
+        answer:
+          "There are 11 zones, from Zone 1A in Boston out to Zone 10. If a trip starts or ends in Zone 1A you pay the fare for the other station's zone. If neither station is in Zone 1A you pay an interzone fare based on how many zones you pass through.",
+      },
+      {
+        question: "What is the MBTA Commuter Rail weekend pass?",
+        answer:
+          "A $10 pass that covers unlimited Commuter Rail rides on every line and zone on a Saturday and Sunday. On most holiday weekends a $10 Holiday Weekend Pass covers the whole long weekend. Neither covers event trains or the CapeFLYER.",
+      },
+      {
+        question: "Can I use a CharlieCard on the Commuter Rail?",
+        answer:
+          "Mostly not. You can tap a CharlieCard for rides within Zone 1A on the Fairmount Line, and a CharlieCard loaded with a monthly Commuter Rail pass works up to its zone. Otherwise buy a ticket in the mTicket app, at a fare machine, at a ticket window or from the conductor.",
+      },
+      {
+        question: "What zone is South Station in?",
+        answer:
+          "Zone 1A, along with North Station, Back Bay and 17 other stations in Boston and nearby cities. A Commuter Rail ride between two Zone 1A stations costs $2.40.",
+      },
+    ],
+  },
+  {
+    slug: "longest-mbta-routes-lines",
+    city: "boston",
+    category: "guides",
+    title: "The longest MBTA bus routes and train lines",
+    subtitle:
+      "The longest MBTA bus route is the 354 at about 19 miles. See every T subway line and Commuter Rail line ranked by length, and the shortest routes too.",
+    description:
+      "The longest MBTA bus route is the 354 at about 19 miles. See every T subway line and Commuter Rail line ranked by length, and the shortest routes too.",
+    imageAlt:
+      "Green Line trains at the Boston College stop at the end of the B branch, in early evening light",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "at-a-glance", label: "At a glance" },
+      { id: "bus-routes", label: "Bus routes" },
+      { id: "subway-lines", label: "Subway lines" },
+      { id: "red-line", label: "Red Line" },
+      { id: "commuter-rail", label: "Commuter Rail" },
+      { id: "shortest", label: "Shortest" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "What is the longest MBTA bus route?",
+        answer:
+          "The 354 express, about 19 miles from State Street in downtown Boston to North Burlington, through Woburn. A trip takes from about 45 minutes to a little over an hour.",
+      },
+      {
+        question: "What is the longest T subway line?",
+        answer:
+          "The Red Line. A trip from Alewife to Braintree is about 17.7 miles and takes about 46 minutes in the middle of a weekday. The Green Line D branch, about 14.4 miles from Union Square to Riverside, is next.",
+      },
+      {
+        question: "How long is the Red Line in Boston?",
+        answer:
+          "About 17.7 miles from Alewife to Braintree and about 11.9 miles from Alewife to Ashmont. It has 22 stations.",
+      },
+      {
+        question: "What is the longest MBTA Commuter Rail line?",
+        answer:
+          "The Providence/Stoughton Line. Eight trains a weekday run about 62.9 miles from South Station to Wickford Junction in Rhode Island, which takes about 1 hour 45 minutes.",
+      },
+      {
+        question: "What is the shortest MBTA route?",
+        answer:
+          "The East Boston ferry, about half a mile across the harbor between Long Wharf and Lewis Mall. The shortest bus route is the SLW Silver Line shuttle, about 1.2 miles, and on the subway the Mattapan Trolley is shortest, about 2.5 miles.",
+      },
+    ],
+  },
+  {
+    slug: "does-mbta-run-24-hours",
+    city: "boston",
+    category: "guides",
+    title: "Does the MBTA run 24 hours?",
+    subtitle:
+      "No, the MBTA doesn't run 24 hours. See the last T trains on every line on weeknights and weekends, the first trains, the latest buses and holiday hours.",
+    description:
+      "No, the MBTA doesn't run 24 hours. See the last T trains on every line on weeknights and weekends, the first trains, the latest buses and holiday hours.",
+    imageAlt:
+      "An Orange Line train waiting at Oak Grove station at night under a row of platform lights",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "all-night", label: "All night?" },
+      { id: "last-trains", label: "Last trains" },
+      { id: "first-trains", label: "First trains" },
+      { id: "late-buses", label: "Late buses" },
+      { id: "airport", label: "Logan" },
+      { id: "holidays", label: "Holidays" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "Does the MBTA run 24 hours?",
+        answer:
+          "No. No MBTA subway line or bus route runs all night. The last trains leave the ends of the lines between about midnight and 1 a.m. from Sunday to Thursday, the Mattapan Trolley a little later, and about an hour later on Friday and Saturday nights.",
+      },
+      {
+        question: "What time does the last T train leave?",
+        answer:
+          "From Sunday to Thursday the last trains leave the ends of the lines between about midnight and 1 a.m., depending on the line and direction. On Friday and Saturday nights they leave between about 1 and 2 a.m. The Mattapan Trolley runs latest, until half past 1 on weeknights and half past 2 on Friday and Saturday nights.",
+      },
+      {
+        question: "What time does the T start in the morning?",
+        answer:
+          "Around 5 a.m. on weekdays and Saturdays. On weekdays the Green Line D from Riverside starts first, at about a quarter to 5. On Sundays the Red, Orange and Blue Lines start around 6 a.m., and the Green Line between about 5 and a little after 6.",
+      },
+      {
+        question: "Does the T run later on weekends?",
+        answer:
+          "Yes. On Friday and Saturday nights the subway runs about an hour later than on other nights, with the last Green and Blue Line trains leaving the ends of the lines at nearly 2 a.m.",
+      },
+      {
+        question: "Are there any overnight MBTA buses?",
+        answer:
+          "No route runs all night, but the 28 comes close. From Monday to Thursday its last trip leaves a little after 2 a.m. and its first at 3 a.m., under half an hour after the last one finishes. The 23, 57 and 111 also run past 2 a.m., and more routes do on Friday and Saturday nights.",
+      },
+    ],
+  },
+  {
+    slug: "mbta-logan-airport",
+    city: "boston",
+    category: "guides",
+    title: "How to get to Logan Airport on the T",
+    subtitle:
+      "How to get to and from Logan Airport on the T. The free SL1 from every terminal, the Blue Line and shuttle, ride times, the $2.40 fare and the ferry.",
+    description:
+      "How to get to and from Logan Airport on the T. The free SL1 from every terminal, the Blue Line and shuttle, ride times, the $2.40 fare and the ferry.",
+    imageAlt:
+      "A jet coming in to land at Logan Airport, with a cruise ship on Boston Harbor and another plane on the runway",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "overview", label: "At a glance" },
+      { id: "sl1", label: "SL1 bus" },
+      { id: "blue-line", label: "Blue Line" },
+      { id: "to-logan", label: "To Logan" },
+      { id: "ferry", label: "Ferry" },
+      { id: "paying", label: "Paying" },
+      { id: "other-routes", label: "Other routes" },
+      { id: "before-going", label: "Before you go" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "How do I get from Logan Airport to downtown Boston on the T?",
+        answer:
+          "Take the SL1 Silver Line bus from any terminal to South Station, about 25 minutes from Terminal A. Or take the free Massport shuttle to Airport station and the Blue Line, which reaches State in 5 minutes and Government Center in 7. The SL1 and the shuttle are free from the airport.",
+      },
+      {
+        question: "Is the Silver Line free from Logan Airport?",
+        answer:
+          "Yes, the SL1 is. It is free when you get on at any Logan terminal. Going to the airport it charges the $2.40 subway fare, and the SL1 ride is free if you transfer to it from the Red Line.",
+      },
+      {
+        question: "Does the Blue Line go to Logan Airport?",
+        answer:
+          "The Blue Line stops at Airport station, which isn't inside the terminals. A free Massport shuttle runs between Airport station and every terminal.",
+      },
+      {
+        question: "How much does the T cost to Logan Airport?",
+        answer:
+          "$2.40 on the SL1 or the Blue Line. Rides from the airport on the SL1 and the Massport shuttle are free. A ferry between Logan and Long Wharf costs $2.40.",
+      },
+      {
+        question: "Is there a ferry from Logan Airport?",
+        answer:
+          "Yes. Ferries leave the Logan Airport Ferry Terminal for Long Wharf, Lovejoy Wharf, the Aquarium, the Seaport, Winthrop, Quincy, Hingham and Hull. A trip inside the inner harbor costs $2.40. On the early December 2026 schedule the boats run only on weekdays, with more in the summer.",
+      },
+    ],
+  },
+  {
+    slug: "mbta-bus-guide",
+    city: "boston",
+    category: "guides",
+    title: "MBTA bus routes, fares and how to ride",
+    subtitle:
+      "The MBTA runs 150 bus routes around Boston. How to ride and pay the $1.70 fare, the Silver Line, the free 23, 28 and 29, late buses and the longest routes.",
+    description:
+      "The MBTA runs 150 bus routes around Boston. How to ride and pay the $1.70 fare, the Silver Line, the free 23, 28 and 29, late buses and the longest routes.",
+    imageAlt:
+      "An MBTA bus on the 504 Watertown Express route driving through heavy snow on a downtown Boston street",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "system", label: "System" },
+      { id: "types", label: "Bus types" },
+      { id: "silver-line", label: "Silver Line" },
+      { id: "riding", label: "Riding" },
+      { id: "fares", label: "Fares" },
+      { id: "hours", label: "Hours" },
+      { id: "bikes", label: "Bikes" },
+      { id: "longest", label: "Longest routes" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "How much is the bus in Boston?",
+        answer:
+          "One MBTA bus ride costs $1.70 with a CharlieCard, a CharlieTicket, a contactless card or phone, or cash. The SL1, SL2 and SL3 Silver Line routes charge the $2.40 subway fare. Children 11 and under ride free, and Routes 23, 28 and 29 are free for everyone through December 31, 2026.",
+      },
+      {
+        question: "Are any MBTA buses free?",
+        answer:
+          "Yes. Routes 23, 28 and 29 are free for all riders through December 31, 2026, and you can get on at any door. The free fares end after that unless the City of Boston extends them. The SL1 is also free when you board at Logan Airport.",
+      },
+      {
+        question: "Is the Silver Line a bus or a train?",
+        answer:
+          "The Silver Line is a bus. It shows up on the subway map, and parts of it run in their own lanes or tunnels, with fare gates at some underground stops. The SL1, SL2 and SL3 charge the subway fare and the SL4 and SL5 the bus fare.",
+      },
+      {
+        question: "Do MBTA buses run all night?",
+        answer:
+          "No. Many routes run from about 5 a.m. to around 1 a.m. The 28 comes closest to all night. From Monday to Thursday its last trip leaves a little after 2 a.m. and its first at 3 a.m.",
+      },
+      {
+        question: "How many bus routes does the MBTA have?",
+        answer:
+          "150, counting the six Silver Line routes, with 6,876 stops. Riders took 303,108 bus rides on an average weekday in 2025.",
+      },
+    ],
+  },
+  {
+    slug: "boston-t-subway-lines",
+    city: "boston",
+    category: "guides",
+    title: "Boston T subway lines and where they go",
+    subtitle:
+      "The Boston T has four subway lines, the Red, Orange, Blue and Green, plus the Mattapan Trolley. See where each goes, hours, the $2.40 fare and how to ride.",
+    description:
+      "The Boston T has four subway lines, the Red, Orange, Blue and Green, plus the Mattapan Trolley. See where each goes, hours, the $2.40 fare and how to ride.",
+    imageAlt:
+      "An Orange Line train toward Oak Grove pulling into Tufts Medical Center station in Boston, under the platform's arrival sign",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "the-t", label: "The T" },
+      { id: "lines", label: "Four lines" },
+      { id: "inbound", label: "Inbound" },
+      { id: "green-line", label: "Green Line" },
+      { id: "destinations", label: "Destinations" },
+      { id: "hours", label: "Hours" },
+      { id: "fares", label: "Fares" },
+      { id: "riding", label: "Riding" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "What is the T in Boston?",
+        answer:
+          "The T is Boston's name for the MBTA, the Massachusetts Bay Transportation Authority, and for its subway most of all. The subway has four lines named for colors, the Red, Orange, Blue and Green Lines, plus the Mattapan Trolley, with 124 stations and stops.",
+      },
+      {
+        question: "What are the Boston subway lines?",
+        answer:
+          "There are four. The Red Line runs from Alewife to Ashmont and Braintree, the Orange Line from Oak Grove to Forest Hills and the Blue Line from Wonderland to Bowdoin. The Green Line has four branches, the B, C, D and E. The Mattapan Trolley carries on from the Red Line at Ashmont to Mattapan.",
+      },
+      {
+        question: "Does the T run 24 hours?",
+        answer:
+          "No. The first trains leave around 5 a.m. on weekdays and Saturdays and around 6 a.m. on Sundays. The last ones leave the ends of the lines between about midnight and 1 a.m. from Sunday to Thursday, the Mattapan Trolley a little later, and about an hour later on Friday and Saturday nights.",
+      },
+      {
+        question: "How much does the T cost?",
+        answer:
+          "One subway ride costs $2.40 with a CharlieCard, a CharlieTicket, a contactless card or phone, or cash. A 1-Day pass costs $11, a 7-Day pass $22.50 and a Monthly LinkPass $90. Children 11 and under ride free.",
+      },
+      {
+        question: "What do inbound and outbound mean on the T?",
+        answer:
+          "Inbound means toward the four downtown stations near Boston Common, which are Park Street, State, Government Center and Downtown Crossing. Outbound means away from them.",
+      },
+    ],
+  },
+  {
     slug: "chicago-l-train-lines",
+    city: "chicago",
     category: "guides",
     title: "Chicago L train lines and where they go",
     subtitle:
@@ -87,6 +523,7 @@ export const posts: Post[] = [
   },
   {
     slug: "chicago-cta-bus-guide",
+    city: "chicago",
     category: "guides",
     title: "Chicago CTA bus routes, fares and how to ride",
     subtitle:
@@ -141,6 +578,7 @@ export const posts: Post[] = [
   },
   {
     slug: "ride-every-cta-l-station",
+    city: "chicago",
     category: "guides",
     title: "How to ride every CTA L station in one day",
     subtitle:
@@ -193,6 +631,7 @@ export const posts: Post[] = [
   },
   {
     slug: "which-cta-lines-run-24-hours",
+    city: "chicago",
     category: "guides",
     title: "Which CTA lines run 24 hours?",
     subtitle:
@@ -245,6 +684,7 @@ export const posts: Post[] = [
   },
   {
     slug: "longest-cta-bus-routes-train-lines",
+    city: "chicago",
     category: "cta-data",
     title: "The longest CTA bus routes and train lines",
     subtitle:
@@ -298,6 +738,7 @@ export const posts: Post[] = [
   },
   {
     slug: "best-cta-apps",
+    city: "chicago",
     category: "guides",
     title: "Best CTA apps in 2026, and what each is for",
     subtitle:
@@ -352,6 +793,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cta-ventra-ride-history",
+    city: "chicago",
     category: "guides",
     title: "How to see your CTA and Ventra ride history",
     subtitle:
@@ -405,6 +847,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cta-ridership-by-year",
+    city: "chicago",
     category: "cta-data",
     title: "Chicago CTA ridership by year, 1988 to 2026",
     subtitle:
@@ -460,6 +903,7 @@ export const posts: Post[] = [
   },
   {
     slug: "busiest-cta-stations-bus-routes",
+    city: "chicago",
     category: "cta-data",
     title: "The busiest CTA stations and bus routes in 2026",
     subtitle:
@@ -507,6 +951,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cta-ohare-midway-airport",
+    city: "chicago",
     category: "guides",
     title: "How to get to O'Hare and Midway on the CTA",
     subtitle:
@@ -555,6 +1000,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cta-ridership-growth-2026",
+    city: "chicago",
     category: "cta-data",
     title: "Chicago CTA ridership continues to grow in 2026",
     subtitle:
@@ -610,6 +1056,7 @@ export const posts: Post[] = [
   },
   {
     slug: "most-popular-cta-stops-lines",
+    city: "chicago",
     category: "app-data",
     title: "Chicago's most popular CTA stops and lines",
     subtitle:
@@ -649,6 +1096,7 @@ export const posts: Post[] = [
   },
   {
     slug: "co2-savings-cta-riders",
+    city: "chicago",
     category: "app-data",
     title: "How much CO2 do CTA riders actually save?",
     subtitle:
@@ -689,6 +1137,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cta-ridership-data",
+    city: "chicago",
     category: "app-data",
     title: "Chicago CTA ridership by the numbers",
     subtitle:
@@ -730,6 +1179,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cta-rush-hour-data",
+    city: "chicago",
     category: "app-data",
     title: "When does Chicago ride the CTA? Rush hour data",
     subtitle:
@@ -769,6 +1219,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cta-commute-pairs",
+    city: "chicago",
     category: "app-data",
     title: "Chicago's most common CTA commute routes",
     subtitle:
