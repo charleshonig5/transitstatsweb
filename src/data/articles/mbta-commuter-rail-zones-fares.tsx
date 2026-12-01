@@ -81,7 +81,9 @@ export default function ArticleContent() {
         Riding has grown in 2026. In September the Commuter Rail carried
         116,374 rides on an average weekday, about 15% more than in September
         2025 and the most since early 2020. That was during a summer promotion,
-        extended through the fall, that cut monthly passes to half price.
+        extended through the fall, that cut monthly passes to half price. Our look at{" "}
+        <Link href="/mbta-ridership-by-year">MBTA ridership by year</Link>{" "}
+        has the rest of the system.
       </p>
 
       <h2 id="zones">How MBTA Commuter Rail zones&nbsp;work</h2>
@@ -91,7 +93,9 @@ export default function ArticleContent() {
         Village and West Roxbury are in Zone 1, and Readville is in Zone 2.
         Each zone after 1A is farther from downtown. The farthest stations, such as
         Worcester, Fitchburg, Providence and Newburyport, are in Zone 8, and
-        two Rhode Island stations are in Zones 9 and 10.
+        two Rhode Island stations are in Zones 9 and 10. Our list of the{" "}
+        <Link href="/longest-mbta-routes-lines">longest MBTA routes</Link>{" "}
+        has how far each line runs.
       </p>
       <ul>
         <li>
@@ -150,7 +154,11 @@ export default function ArticleContent() {
         <li>
           <strong>The mTicket app</strong> sells one way, round trip, monthly
           and five day Flex Passes for every zone, and it&rsquo;s the only place
-          to buy tickets for event trains.
+          to buy tickets for event trains, like the ones to{" "}
+          <Link href="/mbta-fenway-td-garden-gillette">
+            Gillette Stadium
+          </Link>
+          .
         </li>
         <li>
           <strong>Fare machines</strong> in subway stations and some Commuter

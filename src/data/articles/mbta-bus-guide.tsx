@@ -104,7 +104,9 @@ export default function ArticleContent() {
       <ul>
         <li>
           <strong>SL1</strong> runs between South Station and every Logan
-          Airport terminal, and it is free from the airport.
+          Airport terminal, and it is free from the airport. Our guide to{" "}
+          <Link href="/mbta-logan-airport">getting to Logan on the T</Link>{" "}
+          has the details.
         </li>
         <li>
           <strong>SL2</strong> runs between South Station and the Design
@@ -199,7 +201,9 @@ export default function ArticleContent() {
         Thursday its last trip leaves a little after 2 a.m. and its first one
         leaves at 3 a.m. The 23, 57 and 111 also have trips leaving after 2
         a.m. on those nights, and more routes run past 2 a.m. on Friday and
-        Saturday nights.
+        Saturday nights. We list the last trains and buses in{" "}
+        <Link href="/does-mbta-run-24-hours">does the MBTA run 24 hours</Link>
+        .
       </p>
       <p>
         Times printed with a w on a paper schedule are buses that wait at a T
@@ -223,7 +227,9 @@ export default function ArticleContent() {
         The longest is the 354 express, about 19 miles from State Street
         downtown to North Burlington. The shortest is the SLW, about 1.2 miles
         between South Station and Silver Line Way. Each length follows the
-        path most of a route&rsquo;s trips take.
+        path most of a route&rsquo;s trips take. Our list of the{" "}
+        <Link href="/longest-mbta-routes-lines">longest MBTA routes</Link>{" "}
+        ranks the subway and Commuter Rail too.
       </p>
       <DataTable columns={["Route", "Length"]} rows={longestRoutes} />
 
