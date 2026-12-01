@@ -190,7 +190,9 @@ const infoItems: InfoItem[] = [
     body: (
       <>
         We currently support <strong>Chicago&rsquo;s CTA and Boston&rsquo;s
-        MBTA.</strong> Many more cities are coming&nbsp;soon!
+        MBTA.</strong> Every train and bus line in both cities, plus
+        Boston&rsquo;s Commuter Rail and ferries, with more cities
+        coming&nbsp;soon.
       </>
     ),
     image: "/images/home/info-chicago.jpg",
