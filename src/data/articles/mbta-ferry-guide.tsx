@@ -38,6 +38,10 @@ export default function ArticleContent() {
         $2.40, the same as the subway. Trips farther out cost $6.50 to $9.75.
         Four routes run all year, and four run from spring to fall.
       </p>
+      <p>
+        We built <Link href="/">Transit Stats</Link> so riders can log every
+        MBTA trip, ferry rides included.
+      </p>
 
       <h2 id="at-a-glance">MBTA ferries at a&nbsp;glance</h2>
       <StatGrid stats={glance} />

@@ -67,6 +67,10 @@ export default function ArticleContent() {
         from $90 to $426, and a $10 pass covers unlimited rides on every line
         all weekend.
       </p>
+      <p>
+        We built <Link href="/">Transit Stats</Link> so riders can log every
+        MBTA trip, Commuter Rail included.
+      </p>
 
       <h2 id="at-a-glance">MBTA Commuter Rail fares at a&nbsp;glance</h2>
       <StatGrid stats={glance} />

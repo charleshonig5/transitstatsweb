@@ -45,6 +45,11 @@ export default function ArticleContent() {
         everyone through the end of 2026. On an average weekday in 2025
         people took 303,108 rides on MBTA buses.
       </p>
+      <p>
+        We built <Link href="/">Transit Stats</Link> so riders can log every
+        MBTA trip, bus rides included. Its Arrivals tab shows live times for
+        bus stops and train stations, and the app is free.
+      </p>
 
       <h2 id="system">How big is the MBTA bus&nbsp;system?</h2>
       <StatGrid stats={systemStats} />

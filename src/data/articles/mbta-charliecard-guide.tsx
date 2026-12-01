@@ -43,6 +43,11 @@ export default function ArticleContent() {
         bus, and a bus and subway trip within two hours costs no more than
         $2.40 in all.
       </p>
+      <p>
+        <Link href="/">Transit Stats</Link> doesn&rsquo;t need your
+        CharlieCard. We built it so riders can log every MBTA trip, however
+        they pay.
+      </p>
 
       <h2 id="at-a-glance">The CharlieCard at a&nbsp;glance</h2>
       <StatGrid stats={glance} />

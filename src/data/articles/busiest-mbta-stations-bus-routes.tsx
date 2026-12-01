@@ -67,6 +67,11 @@ export default function ArticleContent() {
         with about 13,400 boardings a weekday. These rankings come from the
         MBTA&rsquo;s own ridership counts.
       </p>
+      <p>
+        We built <Link href="/">Transit Stats</Link> so riders can log every
+        MBTA trip. These rankings use the MBTA&rsquo;s own counts, which cover
+        every rider, not just our users.
+      </p>
 
       <h2 id="at-a-glance">MBTA ridership at a&nbsp;glance</h2>
       <StatGrid stats={glance} />

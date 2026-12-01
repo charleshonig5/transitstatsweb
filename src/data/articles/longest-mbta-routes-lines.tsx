@@ -67,6 +67,11 @@ export default function ArticleContent() {
         Providence/Stoughton Line to Wickford Junction in Rhode Island, about
         62.9 miles from South Station.
       </p>
+      <p>
+        We built <Link href="/">Transit Stats</Link> to show riders their own
+        trips, including how far each one went, so we measured how far the
+        routes themselves go.
+      </p>
 
       <h2 id="at-a-glance">The longest MBTA routes at a&nbsp;glance</h2>
       <StatGrid stats={glance} />

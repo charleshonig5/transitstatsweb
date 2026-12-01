@@ -28,6 +28,10 @@ export default function ArticleContent() {
         free Massport shuttle ride from the terminals, and gets downtown in
         5 to 7 minutes. Going to the airport costs $2.40 either way.
       </p>
+      <p>
+        We built <Link href="/">Transit Stats</Link> so riders can log every
+        MBTA trip, airport runs included.
+      </p>
 
       <h2 id="overview">Logan Airport on the T at a&nbsp;glance</h2>
       <StatGrid stats={glance} />

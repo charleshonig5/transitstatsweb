@@ -26,6 +26,10 @@ export default function ArticleContent() {
         mTicket app. Each venue gets crowded before and after events, so load
         your fare for the round trip before you go.
       </p>
+      <p>
+        We built <Link href="/">Transit Stats</Link> so riders can log every
+        MBTA trip, game days included.
+      </p>
 
       <h2 id="at-a-glance">Boston venues on the T at a&nbsp;glance</h2>
       <StatGrid stats={glance} />
