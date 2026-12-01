@@ -54,6 +54,12 @@ export default function ResourcesBrowser({
   };
   const count = items.filter(shows).length;
 
+  // Chicago's articles lead, then Boston's, each newest first as posts.ts
+  // has them, so under All the app's first city comes first (Charles
+  // 2026-12-01: "lets chicago lead under all"). A city's own tab is the
+  // same either way.
+  const ordered = CITIES.flatMap((tab) => items.filter((item) => item.city === tab.value));
+
   // On a city switch the cards now showing rise 12px and fade in.
   // Typing in the search never animates.
   useEffect(() => {
@@ -99,7 +105,7 @@ export default function ResourcesBrowser({
         ref={grid}
         className="mt-6 grid grid-cols-1 gap-y-16 md:grid-cols-2 md:gap-x-10 xl:mt-[54px] xl:grid-cols-3 xl:gap-x-[54px] xl:gap-y-[84px]"
       >
-        {items.map((item) => (
+        {ordered.map((item) => (
           <Link
             key={item.slug}
             href={`/${item.slug}`}
