@@ -12,6 +12,60 @@ export interface InfoItem {
   imageClass: string;
   /* How wide the picture is drawn, so it loads sharp on 2x screens. */
   imageSizes: string;
+  /* Two pictures stacked in the square instead of one, each a card of its
+     own with the gap between (Supported cities: one photo per city, Charles
+     2026-12-01). `image` stays the first one's, as the card's key. */
+  stack?: { src: string; alt: string; position: string }[];
+}
+
+/* The card look: rounded, gray under the photo while it loads, the site's
+   card shadow. */
+const CARD_LOOK = "isolate overflow-hidden rounded-[44px] bg-[#f2f2f2] shadow-[0_0_30px_rgba(0,0,0,0.08)]";
+
+/* Each stacked card is the square's full width and half its height, less
+   half the gap. */
+const STACK_SIZES = "(max-width: 620px) 86vw, 580px";
+
+/* What fills a square: the one picture, or the stacked pair. Each stacked
+   card has the card look of its own; a single picture takes it from the
+   square around it. `showAlt` is false for a card that is out of sight. */
+function Picture({ item, eager, showAlt = true }: { item: InfoItem; eager: boolean; showAlt?: boolean }) {
+  if (item.stack) {
+    return (
+      /* 24 between the two, the gap the cards keep from their text below lg. */
+      <div className="flex h-full flex-col gap-6">
+        {item.stack.map((photo) => (
+          /* Half the square's height, so below lg the Resources photo
+             cards' 34 corners, not 44, which would round them into pills. */
+          <div
+            key={photo.src}
+            className="relative isolate flex-1 overflow-hidden rounded-[34px] bg-[#f2f2f2] shadow-[0_0_30px_rgba(0,0,0,0.08)] lg:rounded-[44px]"
+          >
+            <Image
+              src={photo.src}
+              alt={showAlt ? photo.alt : ""}
+              fill
+              sizes={STACK_SIZES}
+              loading={eager ? "eager" : undefined}
+              draggable={false}
+              className={`object-cover ${photo.position}`}
+            />
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <Image
+      src={item.image}
+      alt={showAlt ? item.alt : ""}
+      fill
+      sizes={item.imageSizes}
+      loading={eager ? "eager" : undefined}
+      draggable={false}
+      className={item.imageClass}
+    />
+  );
 }
 
 /* The picture swap. Each picture is a card of its own. The new card rises
@@ -127,16 +181,8 @@ function InfoCarousel({ items }: { items: InfoItem[] }) {
       >
         {items.map((item) => (
           <article key={item.title} className="flex w-[86%] max-w-[580px] shrink-0 snap-start flex-col gap-6">
-            <div className="relative isolate aspect-square overflow-hidden rounded-[44px] bg-[#f2f2f2] shadow-[0_0_30px_rgba(0,0,0,0.08)]">
-              <Image
-                src={item.image}
-                alt={item.alt}
-                fill
-                sizes={item.imageSizes}
-                loading="eager"
-                draggable={false}
-                className={item.imageClass}
-              />
+            <div className={`relative aspect-square ${item.stack ? "" : CARD_LOOK}`}>
+              <Picture item={item} eager />
             </div>
             <div className="flex flex-col gap-3.5">
               <h3 className="text-xl font-bold leading-tight text-dark md:text-2xl">{item.title}</h3>
@@ -220,19 +266,12 @@ export default function InfoSwitcher({ items }: { items: InfoItem[] }) {
             key={item.image}
             aria-hidden={i !== active}
             onTransitionEnd={(e) => e.target === e.currentTarget && parked(i)}
-            className={`absolute inset-0 isolate overflow-hidden rounded-[44px] bg-[#f2f2f2] shadow-[0_0_30px_rgba(0,0,0,0.08)] ${
+            className={`absolute inset-0 ${item.stack ? "" : CARD_LOOK} ${
               i === active ? CARD_IN : leaving.includes(i) ? CARD_OUT : CARD_WAITING
             }`}
           >
             {/* Loaded with the page, so a card never arrives empty. */}
-            <Image
-              src={item.image}
-              alt={i === active ? item.alt : ""}
-              fill
-              sizes={item.imageSizes}
-              loading="eager"
-              className={item.imageClass}
-            />
+            <Picture item={item} eager showAlt={i === active} />
           </div>
         ))}
       </div>

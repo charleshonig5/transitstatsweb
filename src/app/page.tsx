@@ -197,6 +197,10 @@ const infoItems: InfoItem[] = [
     ),
     image: "/images/home/info-chicago.jpg",
     alt: "The Chicago skyline",
+    stack: [
+      { src: "/images/home/info-chicago.jpg", alt: "The Chicago skyline along Lake Michigan", position: "object-[center_45%]" },
+      { src: "/images/home/info-boston.jpg", alt: "The Boston skyline across the harbor", position: "object-center" },
+    ],
     /* The design's crop: the photo is 769 x 586 in the 580 square, hanging
        189 off the left and 4 off the top. */
     imageClass: "left-[-32.586%]! top-[-0.69%]! h-[101.034%]! w-[132.586%]! max-w-none object-cover",
