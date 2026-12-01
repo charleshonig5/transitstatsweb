@@ -346,7 +346,7 @@ export const posts: Post[] = [
       {
         question: "Can I use a CharlieCard on the Commuter Rail?",
         answer:
-          "Mostly not. You can tap a CharlieCard for rides within Zone 1A on the Fairmount Line, and a CharlieCard loaded with a monthly Commuter Rail pass works up to its zone. Otherwise buy a ticket in the mTicket app, at a fare machine, at a ticket window or from the conductor.",
+          "Mostly not. You can tap a CharlieCard for rides within Zone 1A on the Fairmount Line, and a card printed with a monthly Commuter Rail pass works up to its zone. Otherwise buy a ticket in the mTicket app, at a fare machine, at a ticket window or from the conductor.",
       },
       {
         question: "What zone is South Station in?",

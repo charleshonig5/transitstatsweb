@@ -167,9 +167,9 @@ export default function ArticleContent() {
       </ul>
       <p>
         Most Commuter Rail trips don&rsquo;t take a regular CharlieCard. You can
-        tap one for rides within Zone 1A on the Fairmount Line, and a
-        CharlieCard loaded with a monthly Commuter Rail pass works on any
-        train up to its zone.
+        tap one for rides within Zone 1A on the Fairmount Line, and a card
+        printed with a monthly Commuter Rail pass works on any train up to
+        its zone.
       </p>
       <p>
         Commuter Rail rides count in <Link href="/">Transit Stats</Link> too, so a trip in from the
