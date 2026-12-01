@@ -19,9 +19,10 @@ export interface FaqItem {
 }
 
 // The tabs are the cities, as on the Resources page (Charles 2026-12-01:
-// "same as resource article filters"). Chicago first: it is the app's first
-// city.
-const CITIES: { value: PostCity; label: string }[] = [
+// "same as resource article filters"), after All, which is picked first and
+// shows every question. Chicago before Boston: it is the app's first city.
+const CITIES: { value: "all" | PostCity; label: string }[] = [
+  { value: "all", label: "All" },
   { value: "chicago", label: "Chicago" },
   { value: "boston", label: "Boston" },
 ];
@@ -33,7 +34,7 @@ const CITIES: { value: PostCity; label: string }[] = [
  * (and in the FAQPage JSON-LD) whatever is picked or typed.
  */
 export default function FaqBrowser({ title, items }: { title: ReactNode; items: FaqItem[] }) {
-  const [city, setCity] = useState<PostCity>("chicago");
+  const [city, setCity] = useState<"all" | PostCity>("all");
   const [query, setQuery] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -41,7 +42,7 @@ export default function FaqBrowser({ title, items }: { title: ReactNode; items: 
   // Every word typed has to be somewhere in the question or the answer.
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shows = (item: FaqItem) => {
-    if (item.city !== city && item.city !== "both") return false;
+    if (city !== "all" && item.city !== city && item.city !== "both") return false;
     const text = `${item.question} ${item.text}`.toLowerCase();
     return words.every((word) => text.includes(word));
   };
