@@ -164,7 +164,11 @@ export default function ArticleContent() {
         <li>
           <strong>Fenway Park</strong> is a walk from Kenmore, which B, C and
           D trains stop at, and from Fenway, a D train stop. E trains don&rsquo;t
-          go there.
+          go there. Our guide to{" "}
+          <Link href="/mbta-fenway-td-garden-gillette">
+            Fenway, TD Garden and Gillette on the T
+          </Link>{" "}
+          covers game days.
         </li>
         <li>
           <strong>TD Garden</strong> sits above North Station, on the Orange
@@ -215,7 +219,9 @@ export default function ArticleContent() {
         One subway ride costs $2.40 with a CharlieCard, a CharlieTicket, a
         contactless bank card or phone, or cash. The same fare covers the
         Mattapan Trolley and the SL1, SL2 and SL3 buses. With a reduced fare
-        card it costs $1.10, and children 11 and under ride free.
+        card it costs $1.10, and children 11 and under ride free. Our{" "}
+        <Link href="/mbta-charliecard-guide">CharlieCard guide</Link> covers
+        where to get a card and how to load it.
       </p>
       <p>
         Since September 1, 2026 the MBTA has been trying out a new transfer

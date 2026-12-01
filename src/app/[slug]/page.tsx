@@ -31,7 +31,25 @@ import LongestMbtaRoutesLines from "@/data/articles/longest-mbta-routes-lines";
 import MbtaCommuterRailZonesFares from "@/data/articles/mbta-commuter-rail-zones-fares";
 import MbtaFerryGuide from "@/data/articles/mbta-ferry-guide";
 import BusiestMbtaStationsBusRoutes from "@/data/articles/busiest-mbta-stations-bus-routes";
+import MbtaRidershipByYear from "@/data/articles/mbta-ridership-by-year";
+import MbtaCharliecardGuide from "@/data/articles/mbta-charliecard-guide";
+import MbtaFenwayTdGardenGillette from "@/data/articles/mbta-fenway-td-garden-gillette";
 import ChicagoLTrainLines from "@/data/articles/chicago-l-train-lines";
+
+// Each article's search engine section and the agency it is about, by city.
+const CITY_SEO = {
+  chicago: {
+    section: "CTA Data & Insights",
+    agency: "Chicago Transit Authority",
+    agencyWiki: "https://en.wikipedia.org/wiki/Chicago_Transit_Authority",
+  },
+  boston: {
+    section: "MBTA Data & Insights",
+    agency: "Massachusetts Bay Transportation Authority",
+    agencyWiki:
+      "https://en.wikipedia.org/wiki/Massachusetts_Bay_Transportation_Authority",
+  },
+} as const;
 
 const articleContent: Record<string, ReactNode> = {
   "boston-t-subway-lines": <BostonTSubwayLines />,
@@ -42,6 +60,9 @@ const articleContent: Record<string, ReactNode> = {
   "mbta-commuter-rail-zones-fares": <MbtaCommuterRailZonesFares />,
   "mbta-ferry-guide": <MbtaFerryGuide />,
   "busiest-mbta-stations-bus-routes": <BusiestMbtaStationsBusRoutes />,
+  "mbta-ridership-by-year": <MbtaRidershipByYear />,
+  "mbta-charliecard-guide": <MbtaCharliecardGuide />,
+  "mbta-fenway-td-garden-gillette": <MbtaFenwayTdGardenGillette />,
   "chicago-l-train-lines": <ChicagoLTrainLines />,
   "chicago-cta-bus-guide": <ChicagoCtaBusGuide />,
   "ride-every-cta-l-station": <RideEveryCtaLStation />,
@@ -107,7 +128,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: post.date,
       modifiedTime: post.updated,
       authors: [post.author],
-      section: "CTA Data & Insights",
+      section: CITY_SEO[post.city].section,
       images: [image],
     },
     twitter: {
@@ -169,11 +190,11 @@ export default async function ArticlePage({ params }: PageProps) {
             datePublished: post.date,
             dateModified: post.updated,
             inLanguage: "en-US",
-            articleSection: "CTA Data & Insights",
+            articleSection: CITY_SEO[post.city].section,
             about: {
               "@type": "Organization",
-              name: "Chicago Transit Authority",
-              sameAs: "https://en.wikipedia.org/wiki/Chicago_Transit_Authority",
+              name: CITY_SEO[post.city].agency,
+              sameAs: CITY_SEO[post.city].agencyWiki,
             },
             isPartOf: {
               "@type": "WebSite",

@@ -145,8 +145,8 @@ export default function ArticleContent() {
         <li>
           <strong>Pay when you get on.</strong> At the front, tap a CharlieCard
           or CharlieTicket on the fare box or put cash in it. You can also
-          tap a contactless card, phone or watch on the Charlie reader at the
-          front door. One
+          tap a contactless card, phone or watch on the Charlie reader as you
+          get on. One
           long beep on the fare box means you paid.
         </li>
         <li>

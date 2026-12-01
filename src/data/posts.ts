@@ -36,6 +36,167 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "mbta-charliecard-guide",
+    city: "boston",
+    category: "guides",
+    title: "How to get and use a CharlieCard in Boston",
+    subtitle:
+      "A CharlieCard is the MBTA's reusable fare card. Where to get one free, how to load it, fares and passes, transfers, reduced fares and lost cards.",
+    description:
+      "A CharlieCard is the MBTA's reusable fare card. Where to get one free, how to load it, fares and passes, transfers, reduced fares and lost cards.",
+    imageAlt:
+      "The ornate iron entrance to Copley station on the Green Line, beside the Boston Public Library",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "at-a-glance", label: "At a glance" },
+      { id: "ways-to-pay", label: "Ways to pay" },
+      { id: "where-to-get", label: "Where to get one" },
+      { id: "add-money", label: "Adding money" },
+      { id: "passes", label: "Passes" },
+      { id: "transfers", label: "Transfers" },
+      { id: "reduced-fares", label: "Reduced fares" },
+      { id: "lost-card", label: "Lost cards" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "Where can I get a CharlieCard?",
+        answer:
+          "From the original fare machines in most subway stations, from MBTA staff at most subway stations, or free at any Boston Public Library and the Charlie Service Center at 296 Washington Street near Downtown Crossing.",
+      },
+      {
+        question: "Is a CharlieCard free?",
+        answer:
+          "Yes. CharlieCards come at no extra cost from most original subway fare machines, and blank cards are free at the Charlie Service Center, Boston Public Library branches and some partner organizations. You pay only for the money or pass you load on it.",
+      },
+      {
+        question: "How do I add money to a CharlieCard?",
+        answer:
+          "At an original fare machine with a card, cash or EBT, at the Charlie Service Center or a retail store, or with up to $20 in cash at a bus fare box. You can't add money online.",
+      },
+      {
+        question: "Do I need a CharlieCard to ride the T?",
+        answer:
+          "No. You can tap a contactless credit or debit card, phone or watch on the subway and buses for the same fare. A CharlieCard is better if you want a pass or a reduced fare.",
+      },
+      {
+        question: "Does a CharlieCard work on Commuter Rail or the ferry?",
+        answer:
+          "Not on the ferry. On Commuter Rail it works only within Zone 1A on the Fairmount Line, or on a card printed with a monthly Commuter Rail pass.",
+      },
+    ],
+  },
+  {
+    slug: "mbta-fenway-td-garden-gillette",
+    city: "boston",
+    category: "guides",
+    title: "Fenway, TD Garden and Gillette on the T",
+    subtitle:
+      "How to get to Fenway Park, TD Garden and Gillette Stadium on the T. The right Green Line trains, North Station, and the $20 Gillette event trains.",
+    description:
+      "How to get to Fenway Park, TD Garden and Gillette Stadium on the T. The right Green Line trains, North Station, and the $20 Gillette event trains.",
+    imageAlt:
+      "A full crowd at Fenway Park under the lights at dusk, with storm clouds over the ballpark",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "at-a-glance", label: "At a glance" },
+      { id: "fenway", label: "Fenway Park" },
+      { id: "td-garden", label: "TD Garden" },
+      { id: "gillette", label: "Gillette Stadium" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "What T stop is Fenway Park?",
+        answer:
+          "Kenmore, on the B, C and D branches of the Green Line, or Fenway station on the D branch. Both are a short walk from the park. The Lansdowne Commuter Rail stop is next to it too.",
+      },
+      {
+        question: "Does the E train go to Fenway Park?",
+        answer:
+          "No. The E branch doesn't stop at Kenmore or Fenway. Change to a B, C or D train at Park Street. Coming from Medford/Tufts or North Station, Boylston, Arlington and Copley work too.",
+      },
+      {
+        question: "What T stop is TD Garden?",
+        answer:
+          "North Station, on the Orange Line and the D and E branches of the Green Line. The Fitchburg, Haverhill, Lowell and Newburyport/Rockport Commuter Rail Lines end at North Station, under the arena.",
+      },
+      {
+        question: "How do I get to Gillette Stadium on the T?",
+        answer:
+          "Take an MBTA event train from South Station, or from Providence for some events. A round trip costs $20 for most events and tickets are sold only in the mTicket app.",
+      },
+      {
+        question: "What time is the last train after a Red Sox game?",
+        answer:
+          "From Sunday to Thursday the last Green Line trains toward downtown leave Kenmore at about 20 to 1 in the morning, and on Friday and Saturday nights about an hour later. If a game looks like running late, an alert goes up on the big screen before the last train.",
+      },
+    ],
+  },
+  {
+    slug: "mbta-ridership-by-year",
+    city: "boston",
+    category: "cta-data",
+    title: "MBTA ridership by year, 2019 to 2026",
+    subtitle:
+      "The MBTA carried 237.8 million subway and bus rides in 2025, 72% of 2019. See MBTA ridership by year since 2019, by line and mode, and 2026 so far.",
+    description:
+      "The MBTA carried 237.8 million subway and bus rides in 2025, 72% of 2019. See MBTA ridership by year since 2019, by line and mode, and 2026 so far.",
+    imageAlt:
+      "Riders walking along a Commuter Rail platform at South Station in Boston, between two trains",
+    date: "2026-12-01",
+    displayDate: "December 1, 2026",
+    updated: "2026-12-01",
+    displayUpdated: "December 1, 2026",
+    author: "Charles from Transit Stats",
+    sections: [
+      { id: "at-a-glance", label: "At a glance" },
+      { id: "by-year", label: "By year" },
+      { id: "recovery", label: "Recovery" },
+      { id: "2026", label: "2026" },
+      { id: "why", label: "Why it's growing" },
+      { id: "by-line", label: "By line" },
+      { id: "commuter-rail", label: "Commuter Rail and ferry" },
+      { id: "how-counted", label: "How it's counted" },
+      { id: "sources", label: "Sources" },
+    ],
+    faqs: [
+      {
+        question: "What is MBTA ridership?",
+        answer:
+          "In 2025 the MBTA carried 237.8 million subway and bus rides, about 72% of 2019. Commuter Rail carried 30.3 million rides in 2024, its last full year in the MBTA's data.",
+      },
+      {
+        question: "Is MBTA ridership back to pre-pandemic levels?",
+        answer:
+          "Not on the subway and buses. From January to October 2026 they carried 77% of the rides of the same months of 2019. Commuter Rail and the ferry carried as many rides from January to September 2026 as in the same months of 2019, with summer their strongest stretch.",
+      },
+      {
+        question: "Which MBTA line has recovered the least?",
+        answer:
+          "The Red Line. From January to October 2026 it carried about 66% of its rides in the same months of 2019. Buses are at about 85% and the Silver Line at 92%.",
+      },
+      {
+        question: "How many rides does the MBTA carry each day?",
+        answer:
+          "In October 2026 the subway and buses averaged 938,000 rides on a weekday. The MBTA's figure for all its weekday ridership topped one million for the first time since February 2020.",
+      },
+      {
+        question: "How does the MBTA count ridership?",
+        answer:
+          "It counts every boarding, so a trip with a transfer counts as more than one ride. Bus and subway counts come from automatic passenger counters and fare data, and Commuter Rail counts from conductors.",
+      },
+    ],
+  },
+  {
     slug: "busiest-mbta-stations-bus-routes",
     city: "boston",
     category: "cta-data",

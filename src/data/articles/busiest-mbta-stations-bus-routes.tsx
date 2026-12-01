@@ -190,7 +190,9 @@ export default function ArticleContent() {
       </p>
       <p>
         Bus boardings across the system were a little higher than in fall
-        2024. Our{" "}
+        2024. Our look at{" "}
+        <Link href="/mbta-ridership-by-year">MBTA ridership by year</Link> has
+        the long view. Our{" "}
         <Link href="/mbta-bus-guide">guide to MBTA buses</Link> covers fares
         and how to ride, and our list of the{" "}
         <Link href="/longest-mbta-routes-lines">longest MBTA routes</Link> has
