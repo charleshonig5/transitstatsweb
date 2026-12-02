@@ -33,19 +33,29 @@ export default function ArticleContent() {
   return (
     <>
       <p>
-        Real hour-by-hour CTA ridership data from 48,000+ tracked rides through
-        October 2026. See when Chicagoans actually ride the bus and Chicago L
-        train, from morning rush to late night.
-      </p>
-      <p>
-        Everyone talks about rush hour in Chicago. But when is the CTA actually
-        at its busiest? And how does morning rush compare to the evening
-        commute?
+        Rush hour on the CTA runs from about 6 to 9am and from 3 to 7pm, and
+        5pm is the busiest hour of the day. Hour by hour data from 48,000+
+        tracked rides through October 2026.
       </p>
       <p>
         We broke down 48,306 tracked CTA rides on{" "}
         <Link href="/">Transit Stats</Link> by hour of the day and day of the
         week.
+      </p>
+
+      <h2 id="rush-hour-times">What time is rush hour in&nbsp;Chicago?</h2>
+      <ul>
+        <li>
+          <strong>Morning rush</strong> runs from 6 to 9am and peaks at 8am
+        </li>
+        <li>
+          <strong>Evening rush</strong> runs from 3 to 7pm and peaks at 5pm
+        </li>
+      </ul>
+      <p>
+        The evening rush carries about twice as many rides as the morning
+        rush, 16,317 against 8,159. To avoid the crowds, ride before 7am or
+        after 9pm.
       </p>
 
       <h2 id="evening-rush">The evening rush is bigger than the morning rush</h2>
