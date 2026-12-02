@@ -8,6 +8,7 @@ import AppStoreButton from "@/components/AppStoreButton";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/cities", label: "Cities" },
   { href: "/resources", label: "Resources" },
   { href: "/faq", label: "FAQ" },
 ];
@@ -36,9 +37,12 @@ export default function Header() {
     return () => { document.documentElement.style.overflow = ""; };
   }, [mobileOpen]);
 
-  /* Home, Resources and FAQ sit on the off-white canvas, every other page
-     on white: the header takes the colour of the page under it. */
-  const isHome = ["/", "/resources", "/faq"].includes(pathname);
+  /* Home, Cities (and each city), Resources and FAQ sit on the off-white
+     canvas, every other page on white: the header takes the colour of the
+     page under it. */
+  const isHome = ["/", "/cities", "/resources", "/faq"].includes(pathname) || pathname.startsWith("/cities/");
+  /* A city page lights up Cities. */
+  const linkIsActive = (href: string) => pathname === href || (href === "/cities" && pathname.startsWith("/cities/"));
 
   return (
     <>
@@ -78,7 +82,7 @@ export default function Header() {
             shift when the bold moves from one page's link to another's. */}
         <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 lg:flex">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = linkIsActive(link.href);
             return (
               <Link
                 key={link.href}
@@ -136,7 +140,7 @@ export default function Header() {
       inert={!mobileOpen}
     >
       {navLinks.map((link, i) => {
-        const isActive = pathname === link.href;
+        const isActive = linkIsActive(link.href);
         return (
           <Link
             key={link.href}

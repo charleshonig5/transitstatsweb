@@ -1,11 +1,18 @@
 import Link from "next/link";
 
 /** The "Back" link from an article to Resources: above the title on phones
- *  and tablets, at the top of the section rail on desktop. */
-export default function BackToResources({ className = "" }: { className?: string }) {
+ *  and tablets, at the top of the section rail on desktop. A city page uses
+ *  it to go back to Cities (`href`). */
+export default function BackToResources({
+  className = "",
+  href = "/resources",
+}: {
+  className?: string;
+  href?: string;
+}) {
   return (
     <Link
-      href="/resources"
+      href={href}
       className={`group flex items-center gap-2.5 text-sm font-semibold text-brand transition-all duration-200 hover:-translate-x-1 active:scale-95 md:text-base ${className}`}
     >
       <svg

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { cities } from "@/data/cities";
 import { posts } from "@/data/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const homeUpdated = new Date("2026-11-23");
   const homeDate = homeUpdated > latestPostDate ? homeUpdated : latestPostDate;
 
+  // The Cities page and the city pages, last changed by hand.
+  const citiesUpdated = new Date("2026-12-02");
+
   const articleEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/${post.slug}`,
     lastModified: new Date(post.updated),
@@ -25,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: baseUrl, lastModified: homeDate, changeFrequency: "weekly", priority: 1, images: [`${baseUrl}/images/og-image.png`] },
+    { url: `${baseUrl}/cities`, lastModified: citiesUpdated, changeFrequency: "monthly", priority: 0.8 },
+    ...cities.map((city) => ({
+      url: `${baseUrl}/cities/${city.slug}`,
+      lastModified: citiesUpdated,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     { url: `${baseUrl}/resources`, lastModified: latestPostDate, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/faq`, lastModified: new Date("2026-11-22"), changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/privacypolicy`, lastModified: new Date("2026-11-22"), changeFrequency: "yearly", priority: 0.5 },

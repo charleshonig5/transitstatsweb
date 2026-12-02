@@ -9,8 +9,16 @@ import { METRICS, TIMES, type BoardKey, type BoardRow, type Boards, type Metric,
 
 const ROWS = 5;
 const REFRESH_SECONDS = 43200;
-const BOARDS_URL =
-  "https://firestore.googleapis.com/v1/projects/transit-stats/databases/(default)/documents/leaderboards";
+const DOCUMENTS_URL =
+  "https://firestore.googleapis.com/v1/projects/transit-stats/databases/(default)/documents";
+
+/* Where each city's boards live: Chicago's at the root, as the app has
+   always kept them, other cities' under cities/{city}. */
+export type BoardCity = "chicago" | "boston";
+const BOARDS_URL: Record<BoardCity, string> = {
+  chicago: `${DOCUMENTS_URL}/leaderboards`,
+  boston: `${DOCUMENTS_URL}/cities/boston/leaderboards`,
+};
 
 /* The app's number formatting (its lib/format and lib/units), so a figure
    here reads exactly as it does on the Ranking screen. */
@@ -49,8 +57,8 @@ function num(field: Field | undefined) {
   return Number.isFinite(n) ? n : 0;
 }
 
-async function loadBoard(time: Time, metric: Metric): Promise<BoardRow[]> {
-  const res = await fetch(`${BOARDS_URL}/${time}_${metric}`, {
+async function loadBoard(city: BoardCity, time: Time, metric: Metric): Promise<BoardRow[]> {
+  const res = await fetch(`${BOARDS_URL[city]}/${time}_${metric}`, {
     next: { revalidate: REFRESH_SECONDS },
     signal: AbortSignal.timeout(8000),
   });
@@ -72,20 +80,26 @@ async function loadBoard(time: Time, metric: Metric): Promise<BoardRow[]> {
   });
 }
 
-/* All twelve boards, or null when they cannot be read while the site is
-   being built (or in development): the page then leaves the section out.
-   Once the site is live a failed refresh throws instead, so the last good
-   page stays up until the next try. */
-export async function getBoards(): Promise<Boards | null> {
+/* All twelve boards of a city (Chicago unless named), or null when they
+   cannot be read while the site is being built (or in development): the
+   page then leaves the section out. Once the site is live a failed refresh
+   throws instead, so the last good page stays up until the next try.
+   With `onlyFull`, a city whose boards don't all fill their five rows yet
+   also gets null (a new city, before it has five riders on every board). */
+export async function getBoards(
+  city: BoardCity = "chicago",
+  { onlyFull = false }: { onlyFull?: boolean } = {},
+): Promise<Boards | null> {
   try {
     const pairs = await Promise.all(
       TIMES.flatMap((time) =>
         METRICS.map(async (metric) => {
           const key: BoardKey = `${time.value}_${metric.value}`;
-          return [key, await loadBoard(time.value, metric.value)] as const;
+          return [key, await loadBoard(city, time.value, metric.value)] as const;
         })
       )
     );
+    if (onlyFull && pairs.some(([, rows]) => rows.length < ROWS)) return null;
     return Object.fromEntries(pairs) as Boards;
   } catch (error) {
     const building = process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD;

@@ -72,6 +72,7 @@ export default function Footer() {
                 Pages
               </h3>
               <Link href="/" className={linkClass}>Home</Link>
+              <Link href="/cities" className={linkClass}>Cities</Link>
               <Link href="/resources" className={linkClass}>Resources</Link>
               <Link href="/faq" className={linkClass}>FAQ</Link>
               {/* Opens the contact pop-up */}

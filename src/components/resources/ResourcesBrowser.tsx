@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import FilterSearchHeader from "@/components/FilterSearchHeader";
+import ResourceCard from "@/components/ResourceCard";
 import type { PostCity } from "@/data/posts";
 
 export interface ResourceItem {
@@ -106,47 +105,14 @@ export default function ResourcesBrowser({
         className="mt-6 grid grid-cols-1 gap-y-16 md:grid-cols-2 md:gap-x-10 xl:mt-[54px] xl:grid-cols-3 xl:gap-x-[54px] xl:gap-y-[84px]"
       >
         {ordered.map((item) => (
-          <Link
+          <ResourceCard
             key={item.slug}
-            href={`/${item.slug}`}
-            className={`group flex-col gap-6 transition-transform duration-200 active:scale-[0.98] xl:gap-[34px] ${
-              shows(item) ? "flex" : "hidden"
-            }`}
-          >
-            <div className="relative aspect-[364/245] w-full overflow-hidden rounded-[34px] bg-dark/5 shadow-[0_0_30px_rgba(0,0,0,0.08)]">
-              <Image
-                src={`/images/articles/${item.slug}.png`}
-                alt={item.imageAlt}
-                fill
-                className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none"
-                sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 364px"
-              />
-            </div>
-            <div className="flex flex-1 flex-col gap-6">
-              <div className="flex flex-col gap-3.5">
-                <h2 className="text-xl font-bold leading-[27px] text-dark transition-colors duration-200 group-hover:text-brand md:text-[26px] md:leading-[35px] xl:min-h-[70px]">
-                  {item.title}
-                </h2>
-                <p className="line-clamp-3 text-sm leading-6 text-dark md:text-base md:leading-7 xl:text-xl xl:leading-[27px]">
-                  {item.description}
-                </p>
-              </div>
-              <span className="mt-auto flex items-center gap-3.5 text-sm text-brand md:text-base xl:text-xl xl:leading-[27px]">
-                View article
-                <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#FEF0EB] transition-transform duration-200 group-hover:translate-x-1">
-                  <Image
-                    src="/images/resources/chevron.svg"
-                    alt=""
-                    width={16}
-                    height={16}
-                    aria-hidden="true"
-                    className="translate-x-px"
-                    unoptimized
-                  />
-                </span>
-              </span>
-            </div>
-          </Link>
+            slug={item.slug}
+            title={item.title}
+            description={item.description}
+            imageAlt={item.imageAlt}
+            hidden={!shows(item)}
+          />
         ))}
       </div>
       <p
