@@ -731,19 +731,20 @@ export const posts: Post[] = [
   {
     slug: "cta-rush-hour-data",
     category: "app-data",
-    title: "When does Chicago ride the CTA? Rush hour data",
+    title: "What time is rush hour in Chicago? CTA data",
     subtitle:
-      "Real hour-by-hour CTA ridership data from 48,000+ tracked rides through October 2026. See when Chicagoans actually ride the bus and Chicago L train, from morning rush to late night.",
+      "Rush hour on the CTA runs from about 6 to 9am and from 3 to 7pm, and 5pm is the busiest hour of the day. Hour by hour data from 48,000+ tracked rides through October 2026.",
     description:
-      "Hour-by-hour CTA ridership data from 48,000+ tracked rides. See when Chicagoans ride the bus and L train, from morning rush to late night.",
+      "Rush hour on the CTA in Chicago runs about 6 to 9am and 3 to 7pm, and 5pm is the busiest hour. Hour by hour data from 48,000+ tracked rides.",
     imageAlt:
       "CTA L train on the elevated tracks above a downtown Chicago street, with pedestrians on the sidewalk below",
     date: "2026-03-11",
     displayDate: "March 11, 2026",
-    updated: "2026-11-05",
-    displayUpdated: "November 5, 2026",
+    updated: "2026-12-02",
+    displayUpdated: "December 2, 2026",
     author: "Charles from Transit Stats",
     sections: [
+      { id: "rush-hour-times", label: "Rush hours" },
       { id: "evening-rush", label: "Evening rush" },
       { id: "why-evening", label: "Why evening" },
       { id: "busiest-day", label: "Busiest day" },
