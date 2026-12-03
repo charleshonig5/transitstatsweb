@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DownloadCTA from "@/components/DownloadCTA";
-import { CardPhoto, CardText } from "@/components/ResourceCard";
+import { CardPhoto } from "@/components/ResourceCard";
 import { cities } from "@/data/cities";
 import { shareMetadata } from "@/lib/seo";
 
@@ -62,30 +62,56 @@ export default function CitiesPage() {
             Cities
           </h1>
           <p className="text-sm text-dark md:max-w-[80%] md:text-base lg:text-xl lg:leading-[27px] xl:max-w-[760px]">
-            <strong>Transit Stats tracks your rides in Chicago and Boston.</strong>{" "}
-            Pick your city to see everything we cover there, with more cities
-            coming&nbsp;soon.
+            <strong>Transit Stats is currently available in Chicago and Boston,</strong>{" "}
+            but more cities will be added&nbsp;soon.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-y-16 md:grid-cols-2 md:gap-x-10 xl:mt-[54px] xl:gap-x-[54px]">
+        {/* A card per city (Figma 574:1915), 573 x 614 at desktop. Every
+            value is the site's own:
+             - the card: the home page's orange feature card (44 corners,
+               the sRGB brand gradient, the card shadow and the inner one),
+               pressed like the Resources cards;
+             - the photo: the Resources card photo (34 corners, card shadow)
+               in a 16:10 frame, 573 x 358 at desktop (Charles, 2026-12-03:
+               a little shorter than the design's 389);
+             - the insets: the leaderboard card's 24 / 32 / 40 steps, with
+               the design's 30 under the photo from md;
+             - the name: the feature card title's sizes, bold as designed;
+             - the line: the site's line heights (14 on 19, 16 on 22, 20 on
+               27, globals.css), 8 under the name as designed;
+             - the pill: Contact us's white pill (100 corners, brand outline
+               1px on phones and 2px from sm, 105% on hover) at the design's
+               size (20 x 6 insets, medium 20, so 155 x 43 at desktop).
+            The whole card opens the city's page. The cities' lines are kept
+            the same length so the cards wrap alike. */}
+        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 xl:mt-[54px] xl:gap-[54px]">
           {cities.map((city) => (
             <Link
               key={city.slug}
               href={`/cities/${city.slug}`}
-              className="group flex flex-col gap-6 transition-transform duration-200 active:scale-[0.98] xl:gap-[34px]"
+              className="group relative flex flex-col overflow-hidden rounded-[44px] bg-linear-to-b/srgb from-brand to-brand-dark shadow-[0_0_30px_rgba(0,0,0,0.08)] transition-transform duration-200 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_-5px_30px_rgba(0,0,0,0.06)] active:scale-[0.98]"
             >
               <CardPhoto
                 src={city.card.photo}
                 alt={city.card.photoAlt}
                 position={city.card.position}
-                sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 560px"
+                aspect="aspect-[16/10]"
+                sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 573px"
               />
-              <CardText
-                title={`${city.name} ${city.agency}`}
-                description={city.card.description}
-                linkLabel={`Explore ${city.name}`}
-              />
+              <div className="flex flex-1 flex-col gap-6 p-6 sm:p-8 md:p-10 md:pt-[30px]">
+                <div className="flex flex-col gap-2">
+                  <h2 className="text-2xl font-bold leading-tight text-white md:text-3xl lg:text-4xl xl:text-[42px] xl:leading-[57px]">
+                    {city.name}
+                  </h2>
+                  <p className="text-sm leading-[19px] text-white md:text-base md:leading-[22px] xl:text-xl xl:leading-[27px]">
+                    {city.card.description}
+                  </p>
+                </div>
+                <span className="mt-auto self-start whitespace-nowrap rounded-[100px] border border-brand bg-white px-5 py-1.5 text-base font-medium leading-[22px] text-brand transition-transform duration-200 group-hover:scale-105 sm:border-2 xl:text-xl xl:leading-[27px]">
+                  Learn more
+                </span>
+              </div>
             </Link>
           ))}
         </div>

@@ -38,20 +38,23 @@ export default function ResourceCard({
   );
 }
 
-/** The card's photo: 364 x 245 at desktop, 34 corners, the site's card shadow. */
+/** The card's photo: 364 x 245 at desktop (`aspect` for another frame), 34
+    corners, the site's card shadow. */
 export function CardPhoto({
   src,
   alt,
   position = "",
   sizes = "(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 364px",
+  aspect = "aspect-[364/245]",
 }: {
   src: string;
   alt: string;
   position?: string;
   sizes?: string;
+  aspect?: string;
 }) {
   return (
-    <div className="relative aspect-[364/245] w-full overflow-hidden rounded-[34px] bg-dark/5 shadow-[0_0_30px_rgba(0,0,0,0.08)]">
+    <div className={`relative ${aspect} w-full overflow-hidden rounded-[34px] bg-dark/5 shadow-[0_0_30px_rgba(0,0,0,0.08)]`}>
       <Image
         src={src}
         alt={alt}

@@ -57,7 +57,7 @@ export const cities: City[] = [
       "Track your CTA rides in Chicago with Transit Stats. All eight L lines and 127 bus routes, live arrivals, ride stats and Chicago leaderboards, free on iPhone.",
     card: {
       description:
-        "Every CTA train and bus. All eight L lines, 127 bus routes, live arrivals and the Chicago leaderboards.",
+        "We support Chicago’s entire CTA network, including all buses and trains!",
       photo: "/images/home/info-chicago.jpg",
       photoAlt: "The Chicago skyline along Lake Michigan",
       position: "object-[center_20%]",
@@ -139,7 +139,7 @@ export const cities: City[] = [
       "Track your MBTA rides in Boston with Transit Stats. Subway, buses, Commuter Rail and ferries, live arrivals, ride stats and Boston leaderboards, free on iPhone.",
     card: {
       description:
-        "The whole MBTA. Subway, buses and the Silver Line, Commuter Rail and ferries, with live arrivals and the Boston leaderboards.",
+        "Ride anywhere on Boston’s MBTA, from the subway and buses to the ferries!",
       photo: "/images/home/info-boston.jpg",
       photoAlt: "The Boston skyline across the harbor",
       position: "object-center",
