@@ -132,8 +132,8 @@ export default function TermsPage() {
               <strong>One-time purchase through Apple.</strong> PRO may also be
               offered as a one-time purchase in the App Store. That purchase is
               made with Apple, and Apple&rsquo;s terms apply to it, including
-              its refund rules. It gives you PRO for as long as your account
-              exists and does not renew.
+              its refund rules. It gives you PRO and does not renew. If Apple
+              refunds it, PRO ends.
             </p>
           </section>
 
@@ -155,9 +155,8 @@ export default function TermsPage() {
               in the Services come from transit agencies and our own estimates.
               They may be late, incomplete, or wrong, so please do not rely on
               them for anything important. Transit Stats is independent and is
-              not affiliated with or endorsed by the Chicago Transit Authority,
-              the Massachusetts Bay Transportation Authority, or any other
-              transit agency.
+              not affiliated with or endorsed by the Chicago Transit Authority
+              or any other transit agency.
             </p>
           </section>
 
