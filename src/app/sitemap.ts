@@ -27,7 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, lastModified: homeDate, changeFrequency: "weekly", priority: 1, images: [`${baseUrl}/images/og-image.png`] },
     { url: `${baseUrl}/resources`, lastModified: latestPostDate, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/faq`, lastModified: new Date("2026-11-22"), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/privacypolicy`, lastModified: new Date("2026-11-22"), changeFrequency: "yearly", priority: 0.5 },
+    { url: `${baseUrl}/privacypolicy`, lastModified: new Date("2026-12-03"), changeFrequency: "yearly", priority: 0.5 },
+    { url: `${baseUrl}/terms`, lastModified: new Date("2026-12-03"), changeFrequency: "yearly", priority: 0.5 },
     ...articleEntries,
   ];
 }

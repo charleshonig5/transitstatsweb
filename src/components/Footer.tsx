@@ -121,6 +121,7 @@ export default function Footer() {
                 Legal
               </h3>
               <Link href="/privacypolicy" className={linkClass}>Privacy Policy</Link>
+              <Link href="/terms" className={linkClass}>Terms of Use</Link>
 
               <h3 className="mt-4 text-xs font-medium uppercase tracking-widest text-white/40">
                 Download
