@@ -184,7 +184,17 @@ export default function TermsPage() {
           </section>
 
           <section className="flex flex-col gap-4">
-            <h2 className="font-bold">7. CONTACT US</h2>
+            <h2 className="font-bold">7. GOVERNING LAW</h2>
+            <p>
+              These Terms are governed by the laws of the State of Illinois,
+              without regard to its conflict of laws rules. Nothing in these
+              Terms takes away rights you have under the consumer protection
+              laws of the place where you live.
+            </p>
+          </section>
+
+          <section className="flex flex-col gap-4">
+            <h2 className="font-bold">8. CONTACT US</h2>
             <p>
               Questions about these Terms? Email us at{" "}
               <a href="mailto:transitstatsllc@gmail.com" className={linkClass}>
