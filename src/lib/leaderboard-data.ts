@@ -85,22 +85,27 @@ async function loadBoard(city: BoardCity, time: Time, metric: Metric): Promise<B
    page then leaves the section out. Once the site is live a failed refresh
    throws instead, so the last good page stays up until the next try.
    With `onlyFull`, a city whose boards don't all fill their five rows yet
-   also gets null (a new city, before it has five riders on every board). */
+   also gets null (a new city, before it has five riders on every board).
+   `fullTimes` narrows that check to the boards of those time ranges (the
+   home page, which shows All time only). */
 export async function getBoards(
   city: BoardCity = "chicago",
-  { onlyFull = false }: { onlyFull?: boolean } = {},
+  {
+    onlyFull = false,
+    fullTimes = TIMES.map((t) => t.value),
+  }: { onlyFull?: boolean; fullTimes?: readonly Time[] } = {},
 ): Promise<Boards | null> {
   try {
     const pairs = await Promise.all(
       TIMES.flatMap((time) =>
         METRICS.map(async (metric) => {
           const key: BoardKey = `${time.value}_${metric.value}`;
-          return [key, await loadBoard(city, time.value, metric.value)] as const;
+          return [key, await loadBoard(city, time.value, metric.value), time.value] as const;
         })
       )
     );
-    if (onlyFull && pairs.some(([, rows]) => rows.length < ROWS)) return null;
-    return Object.fromEntries(pairs) as Boards;
+    if (onlyFull && pairs.some(([, rows, time]) => fullTimes.includes(time) && rows.length < ROWS)) return null;
+    return Object.fromEntries(pairs.map(([key, rows]) => [key, rows])) as Boards;
   } catch (error) {
     const building = process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD;
     if (process.env.NODE_ENV === "production" && !building) throw error;

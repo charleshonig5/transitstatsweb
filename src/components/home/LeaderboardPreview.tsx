@@ -11,7 +11,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { METRICS, TIMES, type BoardRow, type Boards, type Metric, type Time } from "@/lib/leaderboard";
+import { METRICS, TIMES, type BoardRow, type Boards, type CityBoards, type Metric, type Time } from "@/lib/leaderboard";
 
 interface Option<T extends string> {
   value: T;
@@ -277,21 +277,36 @@ function Row({
   );
 }
 
+/* `boards` is a single city's (the city pages). With `cities` (the home
+   page, two or more), a City pill comes first, set to the first city, and
+   the board is the picked city's; Metric and Time stay as they are when the
+   city changes. `timePill={false}` (the home page) leaves the Time pill out,
+   so the board stays on All time. */
 export default function LeaderboardPreview({
   title,
   body,
-  boards,
+  boards: singleBoards,
+  cities,
+  timePill = true,
 }: {
   title: string;
   body: ReactNode;
   boards: Boards;
+  cities?: readonly CityBoards[];
+  timePill?: boolean;
 }) {
+  const cityPill = cities !== undefined && cities.length > 1;
+  const [city, setCity] = useState(cities?.[0]?.value ?? "");
+  const boardsOf = (value: string) =>
+    (cityPill ? cities.find((c) => c.value === value)?.boards : undefined) ?? singleBoards;
+  const boards = boardsOf(city);
   const [metric, setMetric] = useState<Metric>("distance");
   const [time, setTime] = useState<Time>("all_time");
   const [leaving, setLeaving] = useState<Leaving[]>([]);
   const rows = withIds(boards[`${time}_${metric}`] ?? []);
   const metricLabel = METRICS.find((m) => m.value === metric)?.label ?? "";
   const timeLabel = TIMES.find((t) => t.value === time)?.label ?? "";
+  const cityLabel = cityPill ? cities.find((c) => c.value === city)?.label ?? "" : "";
 
   const card = useRef<HTMLOListElement>(null);
   const contents = useRef(new Map<string, HTMLDivElement>());
@@ -310,7 +325,10 @@ export default function LeaderboardPreview({
   const warm = () => {
     if (warmed.current) return;
     warmed.current = true;
-    const photos = new Set(Object.values(boards).flatMap((board) => board.map((row) => row.photo)));
+    const all = cityPill ? cities.map((c) => c.boards) : [singleBoards];
+    const photos = new Set(
+      all.flatMap((cityBoards) => Object.values(cityBoards).flatMap((board) => board.map((row) => row.photo)))
+    );
     for (const photo of photos) {
       if (!photo) continue;
       const img = new window.Image();
@@ -324,13 +342,13 @@ export default function LeaderboardPreview({
      where they are is noted first (mid-move included, should a second pick
      come before the first has settled). With Reduce Motion on nothing is
      noted and the board simply changes. */
-  const show = (nextTime: Time, nextMetric: Metric) => {
+  const show = (nextCity: string, nextTime: Time, nextMetric: Metric) => {
     const el = card.current;
     const gone: Leaving[] = [];
     before.current = null;
     if (el && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const origin = el.getBoundingClientRect();
-      const staying = new Set(withIds(boards[`${nextTime}_${nextMetric}`] ?? []).map((r) => r.id));
+      const staying = new Set(withIds(boardsOf(nextCity)[`${nextTime}_${nextMetric}`] ?? []).map((r) => r.id));
       const tops = new Map<string, number>();
       const fades = new Map<string, number>();
       for (const { id, row } of rows) {
@@ -346,6 +364,7 @@ export default function LeaderboardPreview({
       before.current = { tops, fades, height: origin.height, gone: new Set(gone.map((g) => g.id)) };
     }
     setLeaving(gone);
+    setCity(nextCity);
     setTime(nextTime);
     setMetric(nextMetric);
   };
@@ -415,7 +434,7 @@ export default function LeaderboardPreview({
       /* Cut short by the next pick, which has its own rows to lift out. */
       () => {}
     );
-  }, [time, metric]);
+  }, [city, time, metric]);
 
   return (
     <div className="flex flex-col gap-10 md:gap-14 lg:grid lg:grid-cols-[522fr_580fr] lg:items-center xl:gap-[98px]">
@@ -429,14 +448,19 @@ export default function LeaderboardPreview({
           </p>
         </div>
         <div className="flex flex-wrap gap-3.5" onPointerEnter={warm} onFocus={warm}>
-          <FilterDropdown label="Metric" icon="/images/home/lb-metric.svg" options={METRICS} value={metric} onChange={(next) => show(time, next)} />
-          <FilterDropdown label="Time" icon="/images/home/lb-clock.svg" options={TIMES} value={time} onChange={(next) => show(next, metric)} />
+          {cityPill && (
+            <FilterDropdown label="City" icon="/images/home/lb-city.svg" options={cities} value={city} onChange={(next) => show(next, time, metric)} />
+          )}
+          <FilterDropdown label="Metric" icon="/images/home/lb-metric.svg" options={METRICS} value={metric} onChange={(next) => show(city, time, next)} />
+          {timePill && (
+            <FilterDropdown label="Time" icon="/images/home/lb-clock.svg" options={TIMES} value={time} onChange={(next) => show(city, next, metric)} />
+          )}
         </div>
       </div>
 
       <ol
         ref={card}
-        aria-label={`Top riders by ${metricLabel.toLowerCase()}, ${timeLabel.toLowerCase()}`}
+        aria-label={`Top riders${cityLabel ? ` in ${cityLabel}` : ""} by ${metricLabel.toLowerCase()}, ${timeLabel.toLowerCase()}`}
         aria-live="polite"
         className="relative mx-auto flex w-full max-w-[580px] flex-col rounded-[44px] bg-white p-6 shadow-[0_0_30px_rgba(0,0,0,0.08)] sm:p-8 md:p-10"
       >

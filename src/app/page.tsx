@@ -9,6 +9,8 @@ import InfoSwitcher, { type InfoItem } from "@/components/home/InfoSwitcher";
 import LeaderboardPreview from "@/components/home/LeaderboardPreview";
 import PhonePair from "@/components/home/PhonePair";
 import ReviewsMarquee, { type Review } from "@/components/home/ReviewsMarquee";
+import { cities } from "@/data/cities";
+import type { CityBoards } from "@/lib/leaderboard";
 import { getBoards } from "@/lib/leaderboard-data";
 import { shareMetadata } from "@/lib/seo";
 
@@ -267,8 +269,28 @@ const reviews: Review[] = [
   },
 ];
 
+/* The live leaderboard's City pill: Chicago's boards as before, and each
+   other city's once its All time boards (the only ones the home page shows)
+   have five riders each. Another city that can't be read is simply left
+   out, so it never holds up the page; the pill shows only with two or more
+   cities. */
+async function getCityBoards(): Promise<CityBoards[]> {
+  const loaded = await Promise.all(
+    cities.map(async (city): Promise<CityBoards[]> => {
+      const boards =
+        city.slug === "chicago"
+          ? await getBoards()
+          : await getBoards(city.slug, { onlyFull: true, fullTimes: ["all_time"] }).catch(() => null);
+      return boards ? [{ value: city.slug, label: city.name, boards }] : [];
+    })
+  );
+  return loaded.flat();
+}
+
 export default async function Home() {
-  const boards = await getBoards();
+  const cityBoards = await getCityBoards();
+  const boards = cityBoards.find((c) => c.value === "chicago")?.boards ?? null;
+  const cityPill = cityBoards.length > 1;
   return (
     /* The whole page sits on the off-white canvas, rounded at the bottom so
        the footer shows on the orange like every other page. */
@@ -510,10 +532,13 @@ export default async function Home() {
                 body={
                   <>
                     Take a look at the live leaderboard, straight from the app.
-                    Filter by metric and time to see who&rsquo;s in&nbsp;front.
+                    Filter by {cityPill ? "city and metric" : "metric"} to see
+                    who&rsquo;s in&nbsp;front.
                   </>
                 }
                 boards={boards}
+                cities={cityPill ? cityBoards : undefined}
+                timePill={false}
               />
             </ScrollReveal>
           </section>

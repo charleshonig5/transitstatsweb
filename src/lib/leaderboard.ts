@@ -29,3 +29,11 @@ export interface BoardRow {
 }
 
 export type Boards = Record<BoardKey, BoardRow[]>;
+
+/* One city's boards for the home page's City pill: the city's slug, its
+   name as the pill shows it, and its twelve boards. */
+export interface CityBoards {
+  value: string;
+  label: string;
+  boards: Boards;
+}
