@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import DownloadCTA from "@/components/DownloadCTA";
 import { CardPhoto } from "@/components/ResourceCard";
+import ScrollReveal from "@/components/ScrollReveal";
 import { cities } from "@/data/cities";
 import { shareMetadata } from "@/lib/seo";
 
@@ -58,10 +60,15 @@ export default function CitiesPage() {
       />
       <div className="container pt-10 md:pt-[74px] xl:pt-[87px]">
         <div className="flex flex-col gap-3.5">
-          <h1 className="text-4xl font-bold leading-[1.2] text-brand md:text-5xl xl:text-6xl xl:leading-[76px]">
+          {/* As the page opens the title and intro rise in, one after the
+              other, with the home hero's hero-rise and its 133 ms step. */}
+          <h1 className="hero-rise text-4xl font-bold leading-[1.2] text-brand md:text-5xl xl:text-6xl xl:leading-[76px]">
             Cities
           </h1>
-          <p className="text-sm text-dark md:max-w-[80%] md:text-base lg:text-xl lg:leading-[27px] xl:max-w-[760px]">
+          <p
+            className="hero-rise text-sm text-dark md:max-w-[80%] md:text-base lg:text-xl lg:leading-[27px]"
+            style={{ "--rise-delay": "133ms" } as CSSProperties}
+          >
             <strong>Transit Stats is currently available in Chicago and Boston,</strong>{" "}
             but more cities will be added&nbsp;soon.
           </p>
@@ -86,11 +93,13 @@ export default function CitiesPage() {
             The whole card opens the city's page. The cities' lines are kept
             the same length so the cards wrap alike. */}
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 xl:mt-[54px] xl:gap-[54px]">
+          {/* Each card rises in as it comes into view, like the home page's
+              feature cards (ScrollReveal). */}
           {cities.map((city) => (
+            <ScrollReveal key={city.slug} direction="up" className="flex flex-col">
             <Link
-              key={city.slug}
               href={`/cities/${city.slug}`}
-              className="group relative flex flex-col overflow-hidden rounded-[44px] bg-linear-to-b/srgb from-brand to-brand-dark shadow-[0_0_30px_rgba(0,0,0,0.08)] transition-transform duration-200 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_-5px_30px_rgba(0,0,0,0.06)] active:scale-[0.98]"
+              className="group relative flex flex-1 flex-col overflow-hidden rounded-[44px] bg-linear-to-b/srgb from-brand to-brand-dark shadow-[0_0_30px_rgba(0,0,0,0.08)] transition-transform duration-200 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_-5px_30px_rgba(0,0,0,0.06)] active:scale-[0.98]"
             >
               <CardPhoto
                 src={city.card.photo}
@@ -113,6 +122,7 @@ export default function CitiesPage() {
                 </span>
               </div>
             </Link>
+            </ScrollReveal>
           ))}
         </div>
 

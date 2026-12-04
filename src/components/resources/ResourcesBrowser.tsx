@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import FilterSearchHeader from "@/components/FilterSearchHeader";
 import ResourceCard from "@/components/ResourceCard";
+import useCityFilter from "@/components/useCityFilter";
 import type { PostCity } from "@/data/posts";
 
 export interface ResourceItem {
@@ -39,7 +40,8 @@ export default function ResourcesBrowser({
   title: ReactNode;
   items: ResourceItem[];
 }) {
-  const [city, setCity] = useState<"all" | PostCity>("all");
+  // The picked city, which ?city= in the address can set (useCityFilter).
+  const [city, pickCity] = useCityFilter(CITIES);
   const [query, setQuery] = useState("");
   const grid = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -92,7 +94,7 @@ export default function ResourcesBrowser({
         title={title}
         categories={CITIES}
         category={city}
-        onCategory={setCity}
+        onCategory={pickCity}
         query={query}
         onQuery={setQuery}
         searchId="resources-search"

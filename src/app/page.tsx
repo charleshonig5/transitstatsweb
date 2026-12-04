@@ -11,7 +11,7 @@ import LeaderboardPreview from "@/components/home/LeaderboardPreview";
 import PhonePair from "@/components/home/PhonePair";
 import ReviewsMarquee, { type Review } from "@/components/home/ReviewsMarquee";
 import { cities } from "@/data/cities";
-import type { CityBoards } from "@/lib/leaderboard";
+import { METRICS, type CityBoards } from "@/lib/leaderboard";
 import { getBoards } from "@/lib/leaderboard-data";
 import { shareMetadata } from "@/lib/seo";
 
@@ -187,9 +187,11 @@ const features = [
 /* ------------------------------------------------------------------ */
 /*  Info switcher                                                      */
 /* ------------------------------------------------------------------ */
-/* A link inside running text: the FAQ answers' link (brand, underlined). */
+/* A link inside running text, in the text's own colour: the Privacy
+   page's link (underlined, fading a little when pressed). Charles,
+   2026-12-04: the orange links popped too much here. */
 const INLINE_LINK =
-  "text-brand underline underline-offset-2 transition-all hover:text-brand-dark active:opacity-60";
+  "underline underline-offset-2 transition-opacity duration-200 active:opacity-60";
 
 const infoItems: InfoItem[] = [
   {
@@ -216,7 +218,7 @@ const infoItems: InfoItem[] = [
     alt: "The Chicago skyline",
     stack: [
       { src: "/images/home/info-chicago.jpg", alt: "The Chicago skyline along Lake Michigan", position: "object-[center_20%]" },
-      { src: "/images/home/info-boston.jpg", alt: "The Boston skyline across the harbor", position: "object-center" },
+      { src: "/images/cities/boston-hero.jpg", alt: "The Boston skyline across the harbor from the waterfront", position: "object-center" },
     ],
     /* The design's crop: the photo is 769 x 586 in the 580 square, hanging
        189 off the left and 4 off the top. */
@@ -285,18 +287,17 @@ const reviews: Review[] = [
 ];
 
 /* The live leaderboard's City pill: Chicago's boards as before, and each
-   other city's once its All time boards (the only ones the home page shows)
-   have five riders each. Another city that can't be read is simply left
-   out, so it never holds up the page; the pill shows only with two or more
-   cities. */
+   other city's as soon as its All time boards (the only ones the home page
+   shows) have a rider each (Charles, 2026-12-04: show Boston now, with the
+   riders it has). Another city that can't be read is simply left out, so it
+   never holds up the page; the pill shows only with two or more cities. */
 async function getCityBoards(): Promise<CityBoards[]> {
   const loaded = await Promise.all(
     cities.map(async (city): Promise<CityBoards[]> => {
       const boards =
-        city.slug === "chicago"
-          ? await getBoards()
-          : await getBoards(city.slug, { onlyFull: true, fullTimes: ["all_time"] }).catch(() => null);
-      return boards ? [{ value: city.slug, label: city.name, boards }] : [];
+        city.slug === "chicago" ? await getBoards() : await getBoards(city.slug).catch(() => null);
+      const riders = boards && METRICS.every((m) => (boards[`all_time_${m.value}`] ?? []).length > 0);
+      return boards && riders ? [{ value: city.slug, label: city.name, boards }] : [];
     })
   );
   return loaded.flat();

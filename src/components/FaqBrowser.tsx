@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import FaqCard from "@/components/FaqCard";
 import FilterSearchHeader from "@/components/FilterSearchHeader";
+import useCityFilter from "@/components/useCityFilter";
 import type { PostCity } from "@/data/posts";
 
 /** The city tab a question shows under, or "both" for one that holds in
@@ -34,7 +35,8 @@ const CITIES: { value: "all" | PostCity; label: string }[] = [
  * (and in the FAQPage JSON-LD) whatever is picked or typed.
  */
 export default function FaqBrowser({ title, items }: { title: ReactNode; items: FaqItem[] }) {
-  const [city, setCity] = useState<"all" | PostCity>("all");
+  // The picked city, which ?city= in the address can set (useCityFilter).
+  const [city, setCity] = useCityFilter(CITIES);
   const [query, setQuery] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);

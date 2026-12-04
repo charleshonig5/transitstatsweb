@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Marquee from "@/components/Marquee";
 
 export interface Review {
   quote: string;
@@ -33,24 +34,13 @@ function ReviewCard({ review, hidden }: { review: Review; hidden?: boolean }) {
   );
 }
 
-/* A row of review cards looping right to left across the full width of the
-   page, on the site's marquee keyframe (the hero stat cards use the same
-   one). The row is laid out four times so the loop never shows a gap, even
-   on a very wide screen: only the first set is read out, the rest are
-   decoration. It never stops, hovering included. The negative delay starts
-   the row part of the way in, so a card is already leaving on the left as
-   the design shows. With reduced motion the row stands still and scrolls by
-   hand. */
+/* The reviews, on the shared looping row (components/Marquee). */
 export default function ReviewsMarquee({ reviews }: { reviews: Review[] }) {
   return (
-    <div className="-my-[30px] overflow-hidden py-[30px] motion-reduce:overflow-x-auto">
-      <div className="flex w-max animate-[marquee_100s_linear_infinite] [animation-delay:-7s] motion-reduce:animate-none motion-reduce:pl-5">
-        {[0, 1, 2, 3].map((set) =>
-          reviews.map((review) => (
-            <ReviewCard key={`${set}-${review.quote}`} review={review} hidden={set > 0} />
-          ))
-        )}
-      </div>
-    </div>
+    <Marquee
+      items={reviews}
+      itemKey={(review) => review.quote}
+      renderItem={(review, hidden) => <ReviewCard review={review} hidden={hidden} />}
+    />
   );
 }

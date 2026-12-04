@@ -212,6 +212,34 @@ body {
   }
 }
 
+/* The city pages' hero (app/cities/[city]). As the page opens the whole
+   hero, photo and fade, slides down into place on the reveal curve over
+   0.6s (the scroll reveals' numbers). It starts tucked under the header,
+   its lower edge already behind the nav (the header's height: 72 on
+   phones, 96 from md), so the see-through white header always has photo
+   behind it and the hero drops out from behind the nav. Its title, intro
+   and buttons then rise in with hero-rise above. Reduce Motion: no slide. */
+@keyframes city-hero-drop {
+  from { translate: 0 calc(-100% + var(--hero-tuck)); }
+}
+
+.city-hero {
+  --hero-tuck: 72px;
+  animation: city-hero-drop 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (min-width: 768px) {
+  .city-hero {
+    --hero-tuck: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-hero {
+    animation: none;
+  }
+}
+
 /* Article prose — matches site body-copy ramp: text-sm/leading-6 → md:text-base/leading-7 */
 .prose {
   font-size: 0.875rem;
