@@ -1,30 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppStoreButton from "@/components/AppStoreButton";
 import BackToResources from "@/components/BackToResources";
-import ContactButton from "@/components/ContactButton";
 import DownloadCTA from "@/components/DownloadCTA";
 import FaqCard from "@/components/FaqCard";
+import MoreLink from "@/components/MoreLink";
 import ResourceCard from "@/components/ResourceCard";
-import ScrollReveal from "@/components/ScrollReveal";
-import InfoSwitcher from "@/components/home/InfoSwitcher";
-import LeaderboardPreview from "@/components/home/LeaderboardPreview";
 import { cities, cityBySlug } from "@/data/cities";
 import { faqs } from "@/data/faqs";
 import { posts } from "@/data/posts";
-import { getBoards } from "@/lib/leaderboard-data";
 import { shareMetadata } from "@/lib/seo";
 
-/* Rebuilt at most twice a day, like the home page: the live leaderboard. */
-export const revalidate = 43200;
 export const dynamicParams = false;
-
-/* How many of the city's newest articles and own questions the page shows;
-   the links under each go on to Resources and the FAQ for the rest. */
-const GUIDES = 6;
-const QUESTIONS = 5;
 
 /* A section's heading: the closing card's title size on pages other than
    home, in the brand colour like every page title. */
@@ -50,37 +38,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-/* "View all ..." under a section: the cards' own link line, on its own. */
-function MoreLink({ href, children }: { href: string; children: string }) {
-  return (
-    <Link
-      href={href}
-      className="group flex w-fit items-center gap-3.5 text-sm text-brand transition-transform duration-200 active:scale-[0.98] md:text-base xl:text-xl xl:leading-[27px]"
-    >
-      {children}
-      <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#FEF0EB] transition-transform duration-200 group-hover:translate-x-1">
-        <Image
-          src="/images/resources/chevron.svg"
-          alt=""
-          width={16}
-          height={16}
-          aria-hidden="true"
-          className="translate-x-px"
-          unoptimized
-        />
-      </span>
-    </Link>
-  );
-}
-
 export default async function CityPage({ params }: PageProps) {
   const city = cityBySlug((await params).city);
   if (!city) notFound();
 
-  /* A newer city's board is left out until every board has five riders. */
-  const boards = await getBoards(city.slug, { onlyFull: city.slug !== "chicago" });
-  const guides = posts.filter((post) => post.city === city.slug).slice(0, GUIDES);
-  const questions = faqs.filter((faq) => faq.city === city.slug).slice(0, QUESTIONS);
+  /* The city's picked articles and questions, in the order picked. One that
+     can't be found (renamed or removed) fails the build rather than
+     leaving a gap. */
+  const guides = city.guides.map((slug) => {
+    const post = posts.find((p) => p.slug === slug && p.city === city.slug);
+    if (!post) throw new Error(`No ${city.name} article ${slug}`);
+    return post;
+  });
+  const questions = city.questions.map((question) => {
+    const faq = faqs.find((f) => f.question === question && (f.city === city.slug || f.city === "both"));
+    if (!faq) throw new Error(`No ${city.name} question "${question}"`);
+    return faq;
+  });
 
   return (
     <div className="overflow-x-clip rounded-b-[44px] bg-canvas pb-10 md:pb-[74px] xl:pb-[149px]">
@@ -99,89 +73,78 @@ export default async function CityPage({ params }: PageProps) {
         }}
       />
 
-      {/* ===== HERO ===== The home hero's copy column (title, intro, three
-          cards, buttons) beside the city's photo in the switcher's square
-          card. Stacked below xl, the photo under the buttons. */}
-      <section className="pt-10 md:pt-[74px] xl:pt-[87px]">
-        <div className="container flex flex-col gap-12 xl:flex-row xl:items-center xl:justify-between xl:gap-14">
-          <div className="flex w-full flex-col gap-12 xl:w-[568px] xl:shrink-0 xl:gap-16">
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-3.5">
-                <BackToResources href="/cities" className="mb-2 w-fit" />
-                <h1 className="text-4xl font-bold leading-[1.2] text-brand md:text-5xl xl:text-6xl xl:leading-[76px]">
-                  {city.hero.lead}{" "}
-                  <span className="block text-balance font-medium">{city.hero.rest}</span>
-                </h1>
-                <p className="text-sm text-dark md:max-w-[80%] md:text-base lg:text-xl lg:leading-[27px] xl:max-w-none">
-                  {city.hero.intro}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3 sm:gap-6">
-                {city.hero.stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex shrink-0 flex-col whitespace-nowrap rounded-[14px] bg-white p-[14px] shadow-[0_0_20px_rgba(0,0,0,0.08)] sm:transition-all sm:duration-200 sm:hover:shadow-[0_8px_40px_rgba(0,0,0,0.12)]"
-                  >
-                    <span className="text-xl font-bold leading-[27px] text-brand md:-mb-px md:text-[26px] md:leading-[36px]">
-                      {stat.value}
-                    </span>
-                    <span className="mt-0.5 text-sm leading-[19px] text-[#A4A4A4] md:text-base md:leading-[22px]">
-                      {stat.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-3 sm:gap-6">
-              <AppStoreButton size="responsive" tone="brand" />
-              <ContactButton className="flex h-12 cursor-pointer items-center whitespace-nowrap rounded-[100px] border border-brand bg-white px-6 text-base font-semibold text-brand transition-all duration-200 hover:scale-105 active:scale-[0.97] sm:h-[68px] sm:border-2 sm:px-[34px] sm:text-xl">
-                Contact us
-              </ContactButton>
-            </div>
+      {/* ===== HERO ===== Stacked, not the home page's two columns: the
+          city's name and the intro, set as the Cities page's title and
+          intro, with "CTA tracker app" (or MBTA) over the name in the
+          article date line's style, so the heading carries the words riders
+          search, and the App Store button (Contact is in the footer), then
+          the city's photo across the page, the article cover's gap above
+          it. The photo is 16:10 on phones like the article cover, and a
+          wide 12:5 band from md (1200 x 500 at desktop). */}
+      <section className="container flex flex-col gap-10 pt-10 md:gap-14 md:pt-[74px] xl:pt-[87px]">
+        <div className="flex flex-col gap-12 xl:gap-16">
+          <div className="flex flex-col gap-3.5">
+            <BackToResources href="/cities" className="mb-2 w-fit" />
+            <h1 className="text-4xl font-bold leading-[1.2] text-brand md:text-5xl xl:text-6xl xl:leading-[76px]">
+              <span className="mb-2 block text-xs font-medium uppercase tracking-widest text-dark/40">
+                {city.agency} tracker app
+              </span>{" "}
+              {city.name}
+            </h1>
+            <p className="text-sm text-dark md:max-w-[80%] md:text-base lg:text-xl lg:leading-[27px] xl:max-w-[760px]">
+              {city.hero.intro}
+            </p>
           </div>
-          <div className="relative isolate mx-auto aspect-square w-full max-w-[580px] overflow-hidden rounded-[44px] bg-[#f2f2f2] shadow-[0_0_30px_rgba(0,0,0,0.08)] xl:mx-0">
-            <Image
-              src={city.card.photo}
-              alt={city.card.photoAlt}
-              fill
-              priority
-              sizes="(max-width: 620px) 100vw, 580px"
-              className={`object-cover ${city.card.position}`}
-            />
+          <div className="flex">
+            <AppStoreButton size="responsive" tone="brand" />
           </div>
+        </div>
+        <div className="relative isolate aspect-[16/10] w-full overflow-hidden rounded-[44px] bg-[#f2f2f2] shadow-[0_0_30px_rgba(0,0,0,0.08)] md:aspect-[12/5]">
+          <Image
+            src={city.card.photo}
+            alt={city.card.photoAlt}
+            fill
+            priority
+            sizes="(max-width: 1279px) 100vw, 1200px"
+            className={`object-cover ${city.card.position}`}
+          />
         </div>
       </section>
 
       <div className="mt-[94px] flex flex-col gap-[94px] md:mt-[148px] md:gap-[148px] xl:mt-50 xl:gap-50">
-        {/* ===== WHAT WE COVER ===== The home page's switcher. */}
-        <section aria-labelledby="network-heading">
-          <ScrollReveal direction="up" className="container flex flex-col gap-10 md:gap-14">
-            <h2 id="network-heading" className={SECTION_HEADING}>
-              What you can track in&nbsp;{city.name}
-            </h2>
-            <InfoSwitcher items={city.network} />
-          </ScrollReveal>
+        {/* ===== TRANSIT ===== What Transit Stats covers in the city, one
+            row per way to ride, as a plain list (the FAQ cards' white card,
+            title and text, without the press). */}
+        <section aria-labelledby="transit-heading" className="container flex flex-col gap-10 xl:gap-[54px]">
+          <h2 id="transit-heading" className={SECTION_HEADING}>
+            Transit in {city.name}
+          </h2>
+          <ul className="flex flex-col gap-4">
+            {city.modes.map((mode) => (
+              <li
+                key={mode.name}
+                className="flex flex-col gap-2 rounded-[10px] bg-white p-6 shadow-[0_0_30px_rgba(0,0,0,0.08)] md:p-8"
+              >
+                <h3 className="text-base font-semibold leading-snug text-dark md:text-lg md:leading-snug">
+                  {mode.name}
+                </h3>
+                <p className="text-sm leading-6 text-dark/70 md:text-base md:leading-7">{mode.body}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* ===== LIVE LEADERBOARD ===== Left out when the boards could not
-            be read, or a newer city's are not full yet. */}
-        {boards && (
-          <section>
-            <ScrollReveal direction="up" className="container">
-              <LeaderboardPreview
-                title={`${city.name} leaderboard`}
-                body={city.leaderboardBody}
-                boards={boards}
-              />
-            </ScrollReveal>
-          </section>
-        )}
-
-        {/* ===== GUIDES ===== The city's newest articles, as Resources shows them. */}
+        {/* ===== GUIDES ===== The city's three picked articles, as Resources shows them. */}
         <section aria-labelledby="guides-heading" className="container flex flex-col gap-10 xl:gap-[54px]">
-          <h2 id="guides-heading" className={SECTION_HEADING}>
-            {city.name} transit guides
-          </h2>
+          {/* The title with "View all resources" at its right, on its
+              baseline; where both don't fit (phones) the link wraps under
+              the title, the title block's 14 below it. */}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3.5">
+            <h2 id="guides-heading" className={SECTION_HEADING}>
+              {city.name} transit guides
+            </h2>
+            <MoreLink href="/resources">View all resources</MoreLink>
+          </div>
           <div className="grid grid-cols-1 gap-y-16 md:grid-cols-2 md:gap-x-10 xl:grid-cols-3 xl:gap-x-[54px] xl:gap-y-[84px]">
             {guides.map((post) => (
               <ResourceCard
@@ -194,10 +157,11 @@ export default async function CityPage({ params }: PageProps) {
               />
             ))}
           </div>
-          <MoreLink href="/resources">View all resources</MoreLink>
         </section>
 
-        {/* ===== QUESTIONS ===== The city's own questions from the FAQ. */}
+        {/* ===== QUESTIONS ===== The city's four picked questions from the FAQ.
+            No FAQPage data here: the FAQ page already marks these up, and
+            Google asks for one marked copy. */}
         <section aria-labelledby="questions-heading" className="container flex flex-col gap-10 xl:gap-[54px]">
           <h2 id="questions-heading" className={SECTION_HEADING}>
             {city.name} questions

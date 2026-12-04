@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import AppStoreButton from "@/components/AppStoreButton";
 import ContactButton from "@/components/ContactButton";
 import DownloadCTA from "@/components/DownloadCTA";
@@ -186,13 +187,27 @@ const features = [
 /* ------------------------------------------------------------------ */
 /*  Info switcher                                                      */
 /* ------------------------------------------------------------------ */
+/* A link inside running text: the FAQ answers' link (brand, underlined). */
+const INLINE_LINK =
+  "text-brand underline underline-offset-2 transition-all hover:text-brand-dark active:opacity-60";
+
 const infoItems: InfoItem[] = [
   {
     title: "Supported cities",
     body: (
       <>
-        We currently support <strong>Chicago&rsquo;s CTA and Boston&rsquo;s
-        MBTA.</strong> Every train and bus line in both cities, plus
+        We currently support{" "}
+        <strong>
+          <Link href="/cities/chicago" className={INLINE_LINK}>
+            Chicago&rsquo;s CTA
+          </Link>{" "}
+          and{" "}
+          <Link href="/cities/boston" className={INLINE_LINK}>
+            Boston&rsquo;s MBTA
+          </Link>
+          .
+        </strong>{" "}
+        Every train and bus line in both cities, plus
         Boston&rsquo;s Commuter Rail and ferries, with more cities
         coming&nbsp;soon.
       </>

@@ -7,6 +7,8 @@ import ArticleFaq from "@/components/ArticleFaq";
 import ArticleRail from "@/components/ArticleRail";
 import BackToResources from "@/components/BackToResources";
 import DownloadCTA from "@/components/DownloadCTA";
+import MoreLink from "@/components/MoreLink";
+import { cityBySlug } from "@/data/cities";
 
 import MostPopularCtaStopsLines from "@/data/articles/most-popular-cta-stops-lines";
 import Co2SavingsCtaRiders from "@/data/articles/co2-savings-cta-riders";
@@ -144,6 +146,8 @@ export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
+  const city = cityBySlug(post.city);
+  if (!city) throw new Error(`No city page for ${post.slug} (${post.city})`);
 
   const content = articleContent[slug];
 
@@ -279,6 +283,11 @@ export default async function ArticlePage({ params }: PageProps) {
             </p>
           )}
         </article>
+
+        {/* ── The article's city page ── */}
+        <div className="mx-auto w-full max-w-[720px]">
+          <MoreLink href={`/cities/${city.slug}`}>{`More ${city.name} guides`}</MoreLink>
+        </div>
 
         <ArticleFaq faqs={post.faqs} />
         </div>
