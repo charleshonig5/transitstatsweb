@@ -66,7 +66,7 @@ export const faqs: PageFaq[] = [
     city: "both",
     question: "Is Transit Stats free?",
     answer:
-      "Yes! Ride tracking, in-depth stats, achievements, and city leaderboards are all free in Chicago and Boston, and you get full access to your transit data without paying a cent. Transit Stats PRO is a $2.99 one-time purchase that lets you export your ride data as a CSV file and supports continued development. We believe every rider deserves access to their own stats.",
+      "Yes! Ride tracking, in-depth stats, achievements, and city leaderboards are all free in Chicago and Boston, and you get full access to your transit data without paying a cent. Transit Stats PRO lets you export your ride data as a CSV file and supports continued development. It’s $1.99 a month in the United States, or a one-time $29.99 purchase through the App Store. We believe every rider deserves access to their own stats.",
   },
   {
     city: "both",
