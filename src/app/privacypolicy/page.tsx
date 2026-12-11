@@ -45,7 +45,7 @@ export default function PrivacyPage() {
           {/* ── Intro ── */}
           <section className="flex flex-col gap-4">
             <p>
-              <strong>Last updated:</strong> November 22, 2026
+              <strong>Last updated:</strong> December 3, 2026
             </p>
             <p>
               This Privacy Notice for Transit Stats (&ldquo;we,&rdquo;
@@ -386,9 +386,12 @@ export default function PrivacyPage() {
               <strong>Service providers.</strong> We use Google Firebase to run
               our app, which stores your account, profile, and ride data on
               Google Cloud servers. We use RevenueCat to process and restore
-              in-app purchases; it receives your account ID and purchase
-              history. Payments are handled by Apple, and we never see your
-              payment details.
+              purchases; it receives your account ID and purchase history.
+              One-time purchases in the App Store are paid through Apple. The
+              Transit Stats PRO monthly subscription is paid on a checkout page
+              run by RevenueCat, with card payments processed by Stripe, which
+              receive the payment details and email address you enter there.
+              We never see your full card details.
             </p>
             <p>
               <strong>Advertising in older versions.</strong> Starting with
