@@ -155,8 +155,9 @@ export default function TermsPage() {
               in the Services come from transit agencies and our own estimates.
               They may be late, incomplete, or wrong, so please do not rely on
               them for anything important. Transit Stats is independent and is
-              not affiliated with or endorsed by the Chicago Transit Authority
-              or any other transit agency.
+              not affiliated with or endorsed by the Chicago Transit Authority,
+              the Massachusetts Bay Transportation Authority, or any other
+              transit agency.
             </p>
           </section>
 
