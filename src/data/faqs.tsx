@@ -132,7 +132,7 @@ export const faqs: PageFaq[] = [
     city: "both",
     question: "Can I export my ride data?",
     answer:
-      "Yes, with Transit Stats PRO. Go to Profile > Data export and the app turns your complete ride history into a CSV file: the date, start and end times, train or bus, line, stops, distance, duration, and CO₂ saved for every ride. Save it to Files, email it to yourself, or open it in Excel or Google Sheets.",
+      "Yes, with Transit Stats PRO. Go to Profile > Data export and the app turns your complete ride history into a CSV file: the date, start and end times, train, bus, or ferry, line, stops, distance, duration, and CO₂ saved for every ride. Save it to Files, email it to yourself, or open it in Excel or Google Sheets.",
   },
   {
     city: "both",
