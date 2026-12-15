@@ -108,10 +108,10 @@ export const faqs: PageFaq[] = [
     city: "chicago",
     question: "How are CO\u2082 savings calculated in Chicago?",
     answer:
-      "Every ride you track gets a CO\u2082 estimate based on its distance. Transit Stats credits 0.2 kg of CO\u2082 per kilometer on the L and 0.15 kg per kilometer on the bus, compared with making the same trip by car. A typical 3.6-mile ride saves about 1 kg. Across more than 48,000 tracked rides, Transit Stats riders have saved over 52,000 kg of CO\u2082.",
+      "Every ride you track gets a CO\u2082 estimate based on its distance. Transit Stats credits 0.2 kg of CO\u2082 per kilometer on the L and 0.15 kg per kilometer on the bus, compared with making the same trip by car. A typical 3.6-mile ride saves about 1 kg. Across more than 52,000 tracked rides, Transit Stats riders have saved over 56,000 kg of CO\u2082.",
     answerJsx: (
       <>
-        Every ride you track gets a CO₂ estimate based on its distance. Transit Stats credits 0.2 kg of CO₂ per kilometer on the L and 0.15 kg per kilometer on the bus, compared with making the same trip by car. A typical 3.6-mile ride saves about 1 kg. Across more than 48,000 tracked rides, Transit Stats riders have saved over 52,000 kg of CO₂.{" "}
+        Every ride you track gets a CO₂ estimate based on its distance. Transit Stats credits 0.2 kg of CO₂ per kilometer on the L and 0.15 kg per kilometer on the bus, compared with making the same trip by car. A typical 3.6-mile ride saves about 1 kg. Across more than 52,000 tracked rides, Transit Stats riders have saved over 56,000 kg of CO₂.{" "}
         <Link href="/co2-savings-cta-riders" className="text-brand underline underline-offset-2 transition-all hover:text-brand-dark active:opacity-60">See the full CO₂ data</Link>.
       </>
     ),

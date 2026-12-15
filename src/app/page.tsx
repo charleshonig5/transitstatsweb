@@ -231,7 +231,7 @@ const infoItems: InfoItem[] = [
       <>
         Every time you choose the train or bus over driving,{" "}
         <strong>you&rsquo;re making an environmental difference.</strong>{" "}
-        Our&nbsp;riders have saved over 52,000&nbsp;kg of CO₂ together
+        Our&nbsp;riders have saved over 56,000&nbsp;kg of CO₂ together
         so&nbsp;far.
       </>
     ),

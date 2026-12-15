@@ -45,7 +45,7 @@ export default function TermsPage() {
         <div className={`flex flex-col gap-10 ${body}`}>
           <section className="flex flex-col gap-4">
             <p>
-              <strong>Last updated:</strong> December 3, 2026
+              <strong>Last updated:</strong> December 15, 2026
             </p>
             <p>
               These Terms of Use (&ldquo;Terms&rdquo;) are an agreement between

@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // The Cities page and the city pages, last changed by hand. Set it to the
   // day a change to them goes live.
-  const citiesUpdated = new Date("2026-12-04");
+  const citiesUpdated = new Date("2026-12-15");
 
   const articleEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/${post.slug}`,
