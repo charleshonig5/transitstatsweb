@@ -42,13 +42,13 @@ export const faqs: PageFaq[] = [
     city: "both",
     question: "Will this drain my battery?",
     answer:
-      "Transit Stats only uses GPS while a live ride is running, and it stops as soon as you end the ride. When you're not riding, the app doesn't use your location at all. A long ride uses more battery than a short one, so if your phone is running low, you can skip live tracking and add the ride by hand afterward.",
+      "Transit Stats tracks your location with GPS only while a live ride is running, and it stops as soon as you end the ride. Outside a ride, it checks your location once when you open Arrivals, to show the stops near you, and doesn't follow you in the background. A long ride uses more battery than a short one, so if your phone is running low, you can skip live tracking and add the ride by hand afterward.",
   },
   {
     city: "both",
     question: "Is my data private?",
     answer:
-      "Yes. We store your rides, not your GPS trail: each ride keeps its line, stops, distance, and time, and the app only uses your location during a live ride. We don\u2019t sell your data, and the app has no ads. You can delete your account, including your rides, stats, and profile, anytime from Profile > Account.",
+      "Yes. We store your rides, not your GPS trail: each ride keeps its line, stops, distance, and time, and the app uses your location only to track a live ride and to show the stops near you on Arrivals. We don\u2019t sell your data, and the app has no ads. You can delete your account, including your rides, stats, and profile, anytime from Profile > Account.",
   },
   {
     city: "chicago",
@@ -78,19 +78,19 @@ export const faqs: PageFaq[] = [
     city: "both",
     question: "Do I need to keep location services on?",
     answer:
-      "Only for live ride tracking. With location on, Transit Stats suggests your line and stop when you start a ride and measures your distance as you go. If Background ride tracking is on (Profile > Ride settings), that continues while your phone is locked, but only during a ride you started. With location off, you can still add rides by hand and use your stats, ride history, achievements, and leaderboards.",
+      "For live ride tracking, and to show the stops near you on Arrivals. With location on, Transit Stats suggests your line and stop when you start a ride and measures your distance as you go. If Background ride tracking is on (Profile > Ride settings), that continues while your phone is locked, but only during a ride you started. With location off, you can still add rides by hand and use your stats, ride history, achievements, and leaderboards.",
   },
   {
     city: "chicago",
     question: "What CTA lines and bus routes does Transit Stats support?",
     answer:
-      "Transit Stats supports every CTA train line and bus route in Chicago. That includes all eight L lines (Red, Blue, Brown, Green, Orange, Pink, Purple, and Yellow) plus the full CTA bus network with over 100 routes. Whether you're commuting on the Red Line from Howard to 95th or catching the #8 Halsted bus, the app tracks your ride and adds it to your personal transit stats. We refresh our route and stop data every month from the CTA’s official schedule data, so new and changed routes show up in the app.",
+      "Transit Stats supports every CTA train line and bus route in Chicago. That includes all eight L lines (Red, Blue, Brown, Green, Orange, Pink, Purple, and Yellow) plus the full CTA bus network with over 100 routes. Whether you're commuting on the Red Line from Howard to 95th or catching the #8 Halsted bus, the app tracks your ride and adds it to your personal transit stats. We refresh our route and stop data every week from the CTA’s official schedule data, so new and changed routes show up in the app.",
   },
   {
     city: "boston",
     question: "What MBTA lines and routes does Transit Stats support?",
     answer:
-      "All of them. That includes the Red, Orange and Blue Lines, every Green Line branch, the Mattapan Trolley, the Silver Line, every MBTA bus route, Commuter Rail and the MBTA ferries. We check the MBTA\u2019s official schedule data every day, so new and changed routes show up in the app.",
+      "All of them. That includes the Red, Orange and Blue Lines, every Green Line branch, the Mattapan Trolley, the Silver Line, every MBTA bus route, Commuter Rail and the MBTA ferries. We check the MBTA\u2019s official schedule data every week, so new and changed routes show up in the app.",
   },
   {
     city: "chicago",
@@ -132,7 +132,7 @@ export const faqs: PageFaq[] = [
     city: "both",
     question: "Can I export my ride data?",
     answer:
-      "Yes, with Transit Stats PRO. Go to Profile > Data export and the app turns your complete ride history into a CSV file: the date, start and end times, train or bus, line, stops, distance, duration, and CO₂ saved for every ride. Save it to Files, email it to yourself, or open it in Excel or Google Sheets.",
+      "Yes, with Transit Stats PRO. Go to Profile > Data export and the app turns your ride history in your current city into a CSV file: the date, start and end times, mode (train, bus, or ferry), line, stops, distance, duration, CO₂ saved, and whether you tracked it live or added it by hand. Save it to Files, email it to yourself, or open it in Excel or Google Sheets.",
   },
   {
     city: "both",
