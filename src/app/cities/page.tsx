@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { preload } from "react-dom";
 import DownloadCTA from "@/components/DownloadCTA";
 import { CardPhoto } from "@/components/ResourceCard";
 import ScrollReveal from "@/components/ScrollReveal";
 import { cities } from "@/data/cities";
+import { cityHeroSource } from "@/lib/city-hero";
 import { shareMetadata } from "@/lib/seo";
 
 const DESCRIPTION =
@@ -28,6 +30,13 @@ export const metadata: Metadata = {
  * it), with the cards two across from md, as wide as the page allows.
  */
 export default function CitiesPage() {
+  /* Each city page opens on its hero photo, a different, larger file than
+     the card's. Fetched here as this page loads, behind everything this
+     page itself shows, so it is already in hand when a card is tapped. */
+  for (const city of cities) {
+    const hero = cityHeroSource(city);
+    preload(hero.src, { as: "image", imageSrcSet: hero.srcSet, imageSizes: hero.sizes, fetchPriority: "low" });
+  }
   return (
     <div className="rounded-b-[44px] bg-canvas pb-10 md:pb-[74px] xl:pb-[149px]">
       <script

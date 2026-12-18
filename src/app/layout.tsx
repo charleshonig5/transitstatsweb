@@ -4,6 +4,9 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactDialog from "@/components/ContactDialog";
+import CityHeroWarm from "@/components/CityHeroWarm";
+import { cities } from "@/data/cities";
+import { cityHeroSource } from "@/lib/city-hero";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
@@ -194,6 +197,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${notoSansVariables} font-sans antialiased`}>
+        <CityHeroWarm heroes={Object.fromEntries(cities.map((city) => [`/cities/${city.slug}`, cityHeroSource(city)]))} />
         <Header />
         <main>{children}</main>
         <Footer />

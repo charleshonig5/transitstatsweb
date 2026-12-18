@@ -20,11 +20,16 @@ export interface City {
   /** The hero's intro, under the city's name. */
   hero: { intro: ReactNode };
   /** The hero's photo: where it sits from xl (`frame`, as designed), how
-      it covers the frame below that (`position`), and how wide the fade
-      over it runs from md (`fade`). */
+      it covers the frame below that (`position`, a CSS object-position),
+      and how wide the fade over it runs from md (`fade`). */
   heroPhoto: {
     src: string;
     alt: string;
+    /** The photo 16 pixels wide, as a data URL: shown blurred in the
+        photo's place until the photo itself has arrived, so the hero is
+        never an empty dark box (made with `sips -Z 16`; to be made again
+        if the photo changes). */
+    blur: string;
     frame: string;
     position: string;
     /** The fade under the text from md: its width and how dark it starts. */
@@ -66,13 +71,14 @@ export const cities: City[] = [
     heroPhoto: {
       src: "/images/cities/chicago-hero.jpg",
       alt: "The Chicago skyline along Lake Michigan",
+      blur: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBARXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAEKADAAQAAAABAAAADAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgADAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8A6e9vNJdjLO5Xb7YqvY+ItHjuZG2EqmArD+7gc4z/AHq8tnvrkSht3Q559jSTTEauSgC72AIAwMEelOcpfDcinGOsrH//2Q==",
       /* From xl as designed: 1512 wide in the 1440 frame (105% of it),
          left edges together, 133 of its 1151 above the top (11.555%). */
       frame: "xl:w-[105%] xl:aspect-[4096/3117] xl:-translate-y-[11.555%]",
       /* Below xl the photo covers the frame. On a phone it fills the
          frame's height and shows a slice of its width: 85% across puts the
          slice on the skyline, from the lakefront towers to the Hancock. */
-      position: "object-[85%_center]",
+      position: "85% center",
       /* The fade covers 1102 of the 1440, black at 72.1% at its edge as
          designed. */
       fade: "md:w-[76.53%] from-[rgba(0,0,0,0.721)]",
@@ -81,11 +87,15 @@ export const cities: City[] = [
          2026-12-04): black at 40% at the top, clear at twice the header's
          height (72 on phones, 96 from md). */
       topFade: "h-36 from-[rgba(0,0,0,0.4)] md:h-48",
-      /* How wide the photo shows, so the browser fetches enough pixels
-         (and no more): on phones it fills the 520 height, 520 x 1.314 =
-         683 wide; below xl the 600 height, 788 wide; at least the screen's
-         width either way; from xl 105% of the screen. */
-      sizes: "(max-width: 767px) max(100vw, 683px), (max-width: 1279px) max(100vw, 788px), 105vw",
+      /* How many pixels the browser fetches. On phones the photo fills the
+         520 height (683 wide) and below xl the 600 height (788 wide), but
+         asking for that width sent a 3x phone the 3840 file, half a
+         megabyte, and the hero opened dark while it came (Charles,
+         2026-12-18). So phones are told 640 and get the 1920 file (about
+         210 KB), tablets and small laptops 1024 and get the 2048 file at
+         most: still two pixels or more to the point under the fade. From xl
+         as designed, 105% of the screen. */
+      sizes: "(max-width: 767px) 640px, (max-width: 1279px) 1024px, 105vw",
     },
     hero: {
       intro: (
@@ -126,20 +136,23 @@ export const cities: City[] = [
     heroPhoto: {
       src: "/images/cities/boston-hero.jpg",
       alt: "The Boston skyline across the harbor from the waterfront",
+      blur: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBARXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAEKADAAQAAAABAAAACQAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgACQAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMACQkJCQkJEAkJEBYQEBAWHhYWFhYeJh4eHh4eJi4mJiYmJiYuLi4uLi4uLjc3Nzc3N0BAQEBASEhISEhISEhISP/bAEMBCwwMEhESHxERH0szKjNLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS//dAAQAAf/aAAwDAQACEQMRAD8Ahk169nsBHLbeXtXBO7I5/Hj8Kr20EQO5wqFl3YBz/Wi9/wCQdJ+H8xWWv/HwP+uf9RXVSmzmrK2x/9k=",
       /* From xl as designed: 2012 wide in the 1440 frame (139.72% of it),
          left edges together, 190 of its 1132 above the top (16.784%). */
       frame: "xl:w-[139.72%] xl:aspect-[4096/2304] xl:-translate-y-[16.784%]",
       /* On a phone, the middle of the photo is the skyline's tallest
          towers. */
-      position: "object-center",
+      position: "center",
       /* The fade covers 1114 of the 1440. Darker at its edge than designed,
          85% (Charles, 2026-12-04: the text got lost on the light buildings
          and sky). */
       fade: "md:w-[77.36%] from-[rgba(0,0,0,0.85)]",
       phoneFade: "before:from-[rgba(0,0,0,0.85)]",
-      /* As Chicago's, for a 1.778-wide photo: 924 wide on phones (520
-         tall), 1067 below xl (600 tall), from xl 139.72% of the screen. */
-      sizes: "(max-width: 767px) max(100vw, 924px), (max-width: 1279px) max(100vw, 1067px), 140vw",
+      /* As Chicago's. This photo shows 924 wide on phones and 1067 below
+         xl, and asked for at that width it came to a phone as the 3840
+         file, a megabyte: now the 1920 file (about 270 KB) on phones and
+         the 2048 at most below xl. From xl 139.72% of the screen. */
+      sizes: "(max-width: 767px) 640px, (max-width: 1279px) 1024px, 140vw",
     },
     hero: {
       intro: (

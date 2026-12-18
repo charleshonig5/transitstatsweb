@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import { CITY_HERO_QUALITY } from "@/lib/city-hero";
 import { notFound } from "next/navigation";
 import AppStoreButton from "@/components/AppStoreButton";
 import ContactButton from "@/components/ContactButton";
@@ -117,13 +118,20 @@ export default async function CityPage({ params }: PageProps) {
             title, intro and buttons rise in one after another with the home
             hero's hero-rise and its 133 ms step: 600, 733 and 867 ms. */}
         <div className={`absolute inset-0 xl:inset-auto xl:left-0 xl:top-0 ${city.heroPhoto.frame}`}>
+          {/* Its blurred copy stands in until the photo arrives, so the
+              hero never drops in dark. The quality and sizes are
+              lib/city-hero's: the early fetches ask for the same file. */}
           <Image
             src={city.heroPhoto.src}
             alt={city.heroPhoto.alt}
             fill
-            priority
+            preload
+            quality={CITY_HERO_QUALITY}
             sizes={city.heroPhoto.sizes}
-            className={`object-cover ${city.heroPhoto.position}`}
+            placeholder="blur"
+            blurDataURL={city.heroPhoto.blur}
+            className="object-cover"
+            style={{ objectPosition: city.heroPhoto.position }}
           />
         </div>
         {/* From md: the design's fade, from the left edge. */}
